@@ -1,0 +1,12 @@
+php artisan migrate
+
+php artisan db:seed="FfmpegSeeder"
+php artisan db:seed="IosPaymentStatusSeeder"
+php artisan db:seed="LiveurlSeeder"
+php artisan db:seed="MailGunSeeder"
+php artisan db:seed="PaymentTypeSeeder"
+php artisan db:seed="SecureVideoSeeder"
+php artisan db:seed="V31Seeder"
+php artisan db:seed="V3Seeder"
+php artisan db:seed="WowzaDetailsSeeder"
+php artisan db:seed="WowzaExistsSeeder"

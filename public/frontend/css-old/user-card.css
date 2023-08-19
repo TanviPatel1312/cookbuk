@@ -1,0 +1,90 @@
+.user-card-box {background-color: #ffffff;border-radius: 5px;}
+.user-card-padding {padding: 30px;}
+.user-card-profile {border-radius: 100%;max-width: 190px;max-height: 190px;min-width: 190px;min-height: 190px;object-fit: cover;}
+.user-profile-name {color: #252525;margin: 20px 0;font-size: 22px;text-transform: uppercase;}
+.card-session {position: relative;right: 0;top: 0;}
+.card-border-left {border-left: 1px solid #ccc;}
+.user-card-box .profile-box ul li {color: #252525;}
+.user-card-box .profile-box {padding: 20px 0px 10px;}
+.user-card-box .top-info li {margin: 0 0 15px;display: block;}
+.user-card-box .follower-icon {display: block;}
+.user-card-box .follower-icon {border: 1px solid #000000;padding-left: 4px;background-color: #ffffff;color: #000000;}
+.user-card-box .top-info li:last-child {margin-bottom: 0;}
+/* 27 04 2021 added by janki*/
+.portfolio-img{border-radius: 15px;height: 80px;object-fit: cover;width: 100%;}
+.user-card-section{color: #000;}
+.arias-of-expertise li{display: inline-flex;}
+.arias-of-expertise li a {background: rgb(227 6 13 / 58%);padding: 5px 13px;color: #fff !important;border-radius: 5px;margin: 3px 0;font-size: 15px;}
+.arias-of-expertise li a:hover{background: rgb(227 6 13 / 84%);}
+.small-title{border-bottom: 1px solid #ddd;padding-bottom: 10px;margin-bottom: 10px;font-size: 20px;}
+.video-title{padding-bottom: 10px;margin-bottom: 10px;font-size: 20px;}
+.carousel-indicators{justify-content: flex-end;margin: 0;bottom: -10px;}
+.carousel-indicators li{width: 8px;height: 8px;border: 0;border-radius: 20px;background: #000}
+.time-box{background: rgba(227 6 13 / 10%);padding: 20px 10px;border-radius: 10px;text-align: center;font-size: 30px;}
+.time-box span{display: block;font-size: 13px;}
+.fc td, .fc th{border-width: 0px !important;text-align: center !important;}
+.calendar-sesson .fc-center h2{font-size: 16px;color: #000;}
+.fc-toolbar .fc-center{padding-top: 16px;}
+.fc-left .fc-prev-button span::before {content: none;}
+.calendar-sesson .fc-left .fc-prev-button, .calendar-sesson .fc-left .fc-next-button{font-size: 18px !important;border: 0;background: transparent;padding: 0 !important;}
+.calendar-sesson .fc-right .fc-next-button{padding: 0 !important;border: 0 !important;background: transparent !important;}
+.fc-toolbar {margin-bottom: 10px;}
+.fc-toolbar .fc-center {padding-top: 9px;}
+.calendar-sesson{margin-top: 20px;}
+.calendar-sectn {background: #ececec;padding: 30px;}
+.fc-basic-view .fc-day-number, .fc-basic-view .fc-week-number {padding: 6px 2px !important;}
+.fc-unthemed .fc-today {/*background: linear-gradient(135deg, rgba(70, 42, 194, 1) 0%, rgba(227, 6, 14, 1) 140%) !important;color: #fff;*/border-radius: 13px;}
+.small-discription{font-size: 14px;line-height: 18px;}
+.title-bg{font-size: 24px;background: #ececec;padding: 20px;margin: -29px;margin-bottom: 30px;}
+.edit-link{position: absolute;right: 15px;top: 7px;font-size: 16px;color: #452ac2;font-family: 'Josefin Sans';}
+@media (min-width:1200px) {
+    .custom-container{padding: 0;max-width: 1240px;}
+}
+@media (max-width:1199px) {
+    .user-card-profile {max-width: 170px;max-height: 170px;min-width: 170px;min-height: 170px;}
+}
+
+@media (max-width:991px) {
+   /* .user-card-box {
+        margin: 10px 0;
+    }*/
+    .user-card-box{margin: 0;border-radius: 0px;}
+    .user-card-padding{padding: 10px;}
+     .user-card-padding .btn-default{margin-bottom: 20px;}
+}
+@media (max-width: 767px) {
+    .card-border-left {border-top: 1px solid #000000;border-left: 0;}
+    .card-border-left .user-card-padding {padding: 0;}
+    .user-card-padding.pl-0 {padding-left: 20px !important;}
+    /*.portfolio-box {
+        padding-top: 20px;
+    }*/
+    .time-box {margin-bottom: 20px;}
+    .followers-box ul {margin-top: 15px !important;}
+}
+@media only screen and (max-width: 767px) {
+    h3.small-title {display: none;}
+    .user-profile-name {margin: 10px 0;}
+    .user-card-padding.text-center{display: none;}
+    .user-card-padding p{margin-bottom: 0;}
+    .user-card-box{height: 100% !important;}
+    img.user-card-profile{max-width: 80px!important;max-height: 80px!important;min-width: 80px!important;min-height: 80px!important;}
+    .user-card-padding-mobile {display: flex;flex-direction: row;align-items: center;}
+    .user-card-padding img {margin-right: 20px;}
+    .arias-of-expertise {margin-bottom: 10px;}
+    .calendar-sectn {padding: 5px;}
+    .calendar-sesson {margin-top: 5px;}
+    .fc-toolbar {margin-bottom: 0 !important;}
+    .mt-10 {margin-top: 10px;margin-bottom: 7px !important;}
+}
+@media (max-width: 575px) {
+    .user-card-box .top-info {text-align: left;}
+    .user-card-box .fc-right{width: auto;}
+    .followers-box ul li{margin-right: 5px !important;}
+    .follower-icon{font-size: 10px !important;padding-right: 10px;}
+    .follower-icon img{max-width: 25px;margin-right: 5px !important;}
+}
+.followers-box ul{background: transparent none repeat scroll 0 0;border: 0 none;font-size: 100%;margin: 0;padding: 0;}
+.followers-box ul li{display: inline-block;margin-right: 15px;}
+.video-model{ padding: 0; }
+.video-frame{ height:500px; width:100% }

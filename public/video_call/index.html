@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <!-- custom CSS -->
+    <link rel="stylesheet" href="css/font-awesome.min.css">
+    <link rel="stylesheet" href="css/jquery.mCustomScrollbar.css">
+    <link rel="icon" type="image/png" href="images/favicon.png" />
+    <link rel="stylesheet" href="css/default.css">
+    <link rel="stylesheet" href="css/media.css">
+    <title>Money for minutes</title>
+  </head>
+
+  <body>
+
+    <section>
+      <div class="background-img">
+        <img src="images/camera-1.jpg" alt="">
+      </div>
+      <div class="chat-img">
+        <img src="images/camera-2.jpg" class="img-fluid" alt="">
+      </div>
+      <div class="call-action">
+        <div class="timer-box">
+          <span><img src="images/timer-icon.png" alt=""> 00:30</span>
+        </div>
+        <a href="#" class="red-btn"><img src="images/call-icon.png" alt=""></a>
+        <div class="upcoming-list">
+          <div>
+            <img src="images/upcoming-icon.png" alt="">
+            <h4>UPCOMING<br> FAN LIST</h4>
+          </div>
+        </div>
+      </div>
+      <div class="mobile-list">
+        <img src="images/upcoming-icon.png" alt="">
+      </div>
+      <div class="user-list text-center mscroll">
+        <ul>
+          <li>
+            <img src="images/user-1.jpg" alt="">
+            <h5>Evelyn S</h5>
+          </li>
+          <li>
+            <img src="images/user-2.jpg" alt="">
+            <h5>Andrea</h5>
+          </li>
+          <li>
+            <img src="images/user-3.jpg" alt="">
+            <h5>Jonathan</h5>
+          </li>
+          <li class="queue-img">
+            <!-- <img src="images/queue.png" alt=""> -->
+            <h5><span>10</span> in queue</h5>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+    <script src="js/jquery-3.2.1.slim.min.js"></script>
+    <script src="js/jquery.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/jquery.mCustomScrollbar.concat.min.js"></script>
+    <script>
+      $(".mscroll").mCustomScrollbar();
+
+      $('.mobile-list').click(function(){
+        $('.user-list').toggleClass('list-right')
+        $('.mobile-list').toggleClass('mobile-list-right')
+      });
+
+    </script>
+
+  </body>
+</html>

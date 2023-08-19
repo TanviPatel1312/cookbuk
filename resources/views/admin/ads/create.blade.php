@@ -1,0 +1,159 @@
+@extends('layouts.admin')
+
+@section('title', 'Add Ad')
+
+@section('content-header', 'Add Ad')
+
+@section('content')
+
+@include('notification.notify')
+
+<div class="row">
+
+  <div class="col-md-12">
+
+    <div class="box box-primary">
+
+      <div class="box-header label-primary">
+        <b style="font-size:18px;">@yield('title')</b>
+        <a href="{{route('admin.ads.index')}}" class="btn btn-default pull-right">View Ads</a>
+      </div>
+
+      <form id="formAd" name="formAd" class="form-horizontal" method="POST" enctype="multipart/form-data" role="form">
+        <div class="box-body">
+          <div class="row">
+            <div class="col-lg-12">
+
+              <div class="form-group">
+                <div class="col-lg-12">
+                  <label for="occupation">Duration <span class="restric">*</span></label>
+                  <select required name="duration" id="duration" class="form-control" placeholder="Select Duration">
+                    <option selected disabled >Select Duration</option>
+                    <option value="30">30 Seconds</option>
+                    <option value="60">1 Minute</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="col-lg-12">
+                  <label for="email">Categories <span class="restric">*</span></label>
+                  <select required name="categories[]" class="form-control" id="categories" multiple>
+                    @foreach( $categories as $key => $value )
+                    <option value="{{ $value['id'] }}">{{ $value['name'] }}</option>
+                    @endforeach
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="col-lg-12">
+                  <label for="upload">Ad Video <span class="restric">*</span></label>
+                  <input type="file" class="form-control" name="ad_path" id="ad_path" accept="video/mp4,video/avi">
+                  <p class="help-block">Upload only .mp4 or .avi video file.</p>
+                  <img id="img_profile" style="display: none;">
+                  <div id="div-picture"></div>
+                </div>
+              </div>
+
+            </div>
+            <div class="clearfix"></div>
+            <br>
+          </div>
+
+          <div class="box-footer">
+            <button type="submit" name="submit" class="btn btn-primary">{{tr('submit')}}</button>
+          </div>
+          <input type="hidden" name="timezone" value="" id="userTimezone">        
+        </div>
+      </form>
+    </div>
+  </div>
+
+@endsection
+@section('scripts')
+
+<script src="{{ asset('common/js/toastr.min.js') }}"></script>
+<script src="{{ asset('common/js/jquery.validate.min.js') }}"></script>
+
+<script>
+
+  $(document).ready(function () {
+
+    $('#duration').select2();
+    $('#categories').select2();
+
+    
+    $('#formAd').validate({
+      debug: false,
+      rules: {
+        duration: {
+          required: true
+        },
+        "categories[]": {
+          required: true
+        },
+        ad_path: {
+          required: true
+        }
+      },
+      messages: {
+        duration: {
+          required: "Duration is required!"
+        },
+        "categories[]": {
+          required: "Categories is required!"
+        },
+        ad_path: {
+          required: "Ad is required!"
+        }
+      },
+      errorElement: 'span',
+      errorPlacement: function (error, element) {
+        error.appendTo(element.parent()).addClass('text-danger');
+      },
+      submitHandler: function (e) {
+        $("button[name='submit']").attr("disabled", "disabled").button('refresh');
+        return true;
+      }
+    });
+
+    $("#formAd").submit( function(e) {
+      e.preventDefault();
+
+      if( $(this).valid() ) {
+        $.ajax({
+          type: "POST",
+          url: "{{ route('admin.ads.save') }}",
+          data: new FormData( this ),
+          dataType: "JSON",
+          cache: false,
+          processData: false,
+          contentType: false,
+          success: function( resp )
+          {
+            // console.log( resp );
+            if( resp.error == false ) {
+              toastr.success( resp.message );
+              window.location.href= "{{ route( 'admin.ads.index' ) }}";
+            } else {
+              toastr.error( resp.message );
+            }
+          }
+        });
+      }
+    });
+    
+    
+  });
+</script>
+<script>
+  $(document).ready(function() {
+    var dMin = new Date().getTimezoneOffset();
+    var dtz = -(dMin/60);
+    $("#userTimezone").val(jstz.determine().name());
+  });
+
+</script>
+
+@endsection

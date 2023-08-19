@@ -1,0 +1,103 @@
+@extends('frontend.templates.frontend')
+@section('content')
+<div id="main-content" class="banner-wrapper">
+  <!-- category section -->
+  @if( count( $category_users ) > 0 )
+    @foreach( $category_users as $ke => $val )
+      @if( $val['data_cnt'] > 0 )
+  <section class="category-wrapper common-padding" id="div-category">
+    <div class="container-fluid custom-width-fluid">
+      {{--<h2 class="section-title">LIVE SESSIONS <span class="title-gradient"></span></h2>--}}
+      <h2 class="section-title"><span><img class="live-image" src="{{asset('assets/img/live.png')}}" alt="" style="height: 24px;margin-bottom: 7px;"></span><span class="title-gradient"></span></h2>
+      <div class="jcarousel-wrapper">
+        <div class="jcarousel" style="margin: 0">
+          <ul id="ul-category">
+            <?php $i=0; ?>
+            @foreach( $val['event'] as $key => $value )
+              <?php $i++; ?>
+              <li>
+                  <div class="single-streamer" >
+                    <a href="{{ route('user.liveSessionDetail',['id'=>$value['encryptVideoId']])}}">
+                    {{--<a href="{{ $value['url'] }}">--}}
+                    {{--<a href="{{route('user.group_session.subscriber.sessionDetails',['id'=>$value['video_unique_id']])}}">--}}
+                      <img src="{{ $value['video_picture'] }}" alt="" class="img-fluid streamer-img">
+                    </a>
+                    <h4>{{ strtoupper( $value['video_title'] ) }}
+                      {{--@if( $value['is_admin_verified'] )
+                        <img src="{{ asset('uploads/verified-user.png') }}" class="blue-tick">
+                      @endif--}}
+                    </h4>
+                      <p class="live-video-time">{{$value['video_date']}} at {{$value['video_start_time']}}</p>
+                  </div>
+              </li>
+                <?php if($i==6){$i=0;} ?>
+            @endforeach
+          </ul>
+        </div>
+        <a href="#" class="jcarousel-control-prev"><i class="fa fa-angle-left"></i></a>
+        <a href="#" class="jcarousel-control-next"><i class="fa fa-angle-right"></i></a>
+          @if( $val['data_cnt'] > 0 )
+              <a href="{{ url('live-sessions') }}" class="see-all-sessions">SEE ALL <img src="{{ asset('frontend/images/arrow-right-blue.png') }}" alt="" class="img-fluid"></a>
+          @endif
+        {{--  <div class="col-6 text-right live-session-see-all">
+
+          </div>--}}
+        <!-- <p class="jcarousel-pagination"></p> -->
+      </div>
+    </div>
+  </section>
+      @endif
+    @endforeach
+  @endif
+  <!-- / category section -->
+
+  <!-- Category wise user section -->
+  @if( count( $category_videos ) > 0 )
+    @foreach( $category_videos as $ke => $val )
+      @if( $val['data_cnt'] > 0 )
+        <section class="cricketer-wrapper common-padding">
+          <div class="container-fluid custom-width-fluid">
+            <div class="row align-items-center">
+              <div class="col-sm-12 col-md-6 col-6">
+                <h2 class="section-title">{{ $val['category'] }} <span class="title-gradient"></span></h2>
+              </div>
+              <div class="col-sm-12 col-md-6 col-6 text-right">
+                @if( $val['data_cnt'] > 5 )
+                  <a href="{{ url('category-video') }}/{{ $val['encrypted_category_id'] }}" class="see-all-link">SEE ALL <img src="{{ asset('frontend/images/arrow-right-blue.png') }}" alt="" class="img-fluid"></a>
+                @endif
+              </div>
+            </div>
+            <div class="row">
+              <?php $i=0; ?>
+              @foreach( $val['data'] as $key => $value )
+                <div class="col-md-3 col-sm-4 col-6 mt-3 pl-1 pr-1">
+                  <div class="single-streamer" >
+                    <a class="video-block" style="position: relative"  href="{{ $value['video_url'] }}">
+                        <div class="video-block-main">
+                        <video class="vid-height" height="150" autoplay muted playsinline><source src="{{ $value['video_url'] }}"></video>
+                            <i class="fa fa-play"></i>
+                        </div>
+                    </a>
+                    <h4>{{ strtoupper( $value['video_title'] ) }}</h4>
+                  </div>
+                </div>
+                <?php $i++;if($i==12) break; ?>
+              @endforeach
+            </div>
+          </div>
+        </section>
+    @endif
+  @endforeach
+@endif
+<!-- / Category wise User section -->
+</div>
+@endsection
+
+@section('page-script')
+
+<script type="text/javascript">
+  $(document).ready( function() {
+    
+  });
+</script>
+@endsection

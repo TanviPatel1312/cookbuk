@@ -1,0 +1,155 @@
+<footer class="front-footer" style="position: relative !important;">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-12 col-md-12">
+        <hr class="border-color">
+        <div class="row">
+          <div class="col-sm-12 text-center border-color">
+            <ul class="footer-links">
+              <li><a href="{{ route('user.cms.faq') }}">FAQ</a></li>
+              <li><a href="{{ route('user.cms.privacy') }}">Privacy</a></li>
+              <li><a href="{{ route('user.cms.terms') }}">Terms</a></li>
+            </ul>
+            <ul class="social-icons">
+              <li><a href="#"><i class="fa fa-facebook"></i></a></li>
+              <li><a href="#"><i class="fa fa-instagram"></i></a></li>
+              <li><a href="#"><i class="fa fa-twitter"></i></a></li>
+              <li><a href="#"><i class="fa fa-envelope"></i></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-btm">
+    <p>© {{ date("Y") }} . {{ Setting::get('copyright_texts') }}</p>
+  </div>
+</footer>
+
+<!-- search modal -->
+<div class="modal fade search-modal" id="searchModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-width">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">FILTER</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        
+        <ul class="nav nav-tabs nav-fill" id="myTab" role="tablist">
+          <li class="nav-item" role="presentation">
+            <a class="nav-link active" id="custom-tab" data-toggle="tab" href="#custom" role="tab" aria-controls="home" aria-selected="true">SEARCH BY USERNAME</a>
+          </li>
+          <li class="nav-item" role="presentation">
+            <a class="nav-link" id="location-tab" data-toggle="tab" href="#location" role="tab" aria-controls="profile" aria-selected="false">SEARCH BY LOCATION</a>
+          </li>
+          <li class="nav-item" role="presentation">
+            <a class="nav-link" id="cooking-type-tab" data-toggle="tab" href="#cooking-type" role="tab" aria-controls="contact" aria-selected="false">SEARCH BY COOKING TYPE</a>
+          </li>
+        </ul>
+
+        <div class="tab-content mtb-40" id="myTabContent">
+          <div class="tab-pane fade show active" id="custom" role="tabpanel" aria-labelledby="custom-tab">
+            <form action="{{ route('user.search.filter') }}" name="formSearch" id="formSearch" method="POST">
+              <input type="hidden" name="filter_type" id="filter_type" value="custom">
+              <div class="input-group input-border mb-3">
+                <input required id="search_term" name="search_term" type="text" class="form-control border-0" placeholder="Enter username here....">
+                <div class="input-group-append">
+                  <button type="submit" class="input-group-text input-append search-btn-small"><i class="fa fa-search"></i></button>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="tab-pane fade" id="location" role="tabpanel" aria-labelledby="location-tab">
+            <form action="{{ route('user.search.filter') }}" name="formSearch" id="formSearch" method="POST">
+              <input type="hidden" name="filter_type" id="filter_type" value="location">
+              <div class="input-group input-border mb-3">
+                <select id="filter_location_input" name="filter_location_input" class="form-control custom-select" >
+                  <option selected disabled>Select Location</option>
+                </select>
+                <div class="input-group-append">
+                  <button type="submit" class="input-group-text input-append search-btn-small"><i class="fa fa-search"></i></button>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="tab-pane fade" id="cooking-type" role="tabpanel" aria-labelledby="cooking-type-tab">
+            <form action="{{ route('user.search.filter') }}" name="formSearch" id="formSearch" method="POST">
+              <input type="hidden" name="filter_type" id="filter_type" value="cooking_type">
+              <div class="input-group input-border mb-3">
+                <select required id="filter_cooking_type_input" name="filter_cooking_type_input" class="form-control custom-select" >
+                  <option selected disabled>Select Cooking Type</option>
+                  <option value="breakfast">Breakfast</option>
+                  <option value="lunch">Lunch</option>
+                  <option value="dinner">Dinner</option>
+                </select>
+                <div class="input-group-append">
+                  <button type="submit" class="input-group-text input-append search-btn-small"><i class="fa fa-search"></i></button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Messages modal -->
+<div class="modal fade" id="SidebarMessagesModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-width">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">MESSAGES</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>                    
+      </div>
+      <div class="modal-body">
+        <label class="form-label">Coming Soon</label>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- / Messages modal -->
+
+<!-- Clock modal -->
+<div class="modal fade" id="SidebarClockModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-width">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">REPORT</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>                    
+      </div>
+      <div class="modal-body">
+        <label class="form-label">Coming Soon</label>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- / Clock modal -->
+
+<!-- Enroll talent modal -->
+<div class="modal fade" id="EnrollModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-width">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">ENROLL AS TALENT</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>                    
+      </div>
+      <div class="modal-body">
+        <label class="form-label">You are already registerd.</label>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- / Enroll talent modal -->
+
+

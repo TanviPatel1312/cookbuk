@@ -1,0 +1,87 @@
+@media (max-width:1199px) {
+    .call-action {
+        height: 130px;
+    }
+    .red-btn {
+        width: 80px;
+        height: 80px;
+    }
+    .red-btn img {
+        width: 34px;
+    }
+    .background-img img {
+        height: calc(100vh - 130px);
+    }
+    .user-list {
+        height: calc(100vh - 130px);
+    }
+}
+
+@media (max-width:991px) {}
+
+@media (max-width:767px) {
+    .call-action {
+        height: 75px;
+        z-index: 1;
+    }
+    .red-btn {
+        width: 50px;
+        height: 50px;
+    }
+    .red-btn img {
+        width: 22px;
+    }
+    .timer-box span {
+        font-size: 16px;
+    }
+    .upcoming-list h4 {
+        font-size: 14px;
+    }
+    .chat-img {
+        top:20px;
+        left:20px;
+        width:100px;
+        height: 188px;
+    }
+    .background-img img {
+        width: 100%;
+    }
+    .user-list {
+        width: 150px;
+        right: -150px;
+        transition: .4s ease all;
+    }
+    .timer-box, .upcoming-list {
+        width: 100px;
+    }
+    .timer-box span img {
+        margin-right: 8px;
+    }
+    .background-img img, .user-list {
+        height: calc(100vh - 75px);
+    }
+    .list-right {
+        right: 0;
+    }
+    .user-list li {
+        padding: 15px 0;
+    }
+    .user-list li img {
+        width: 80px;
+        height: 80px;
+    }
+    .mobile-list {
+        display: block;
+        background-color: #ffffff;
+        position: fixed;
+        top: 20px;
+        right: 0;
+        padding: 8px;
+        border-radius: 5px 0 0 5px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+        transition: .4s ease all;
+    }
+    .mobile-list-right {
+        right: 150px;
+    }
+}
