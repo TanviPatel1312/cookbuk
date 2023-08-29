@@ -17,7 +17,7 @@
         <div class="col-md-7">
           <div class="text-center">
             <a href="#"><img src="{{Setting::get('site_logo')}}" alt="" class="img-fluid"></a>
-            <h1 class="login-title mt-80 mb-5">LOGIN</h1>                        
+            <h1 class="login-title mt-50 mb-3">LOGIN</h1>                        
           </div>
           <form name="formLogin" id="formLogin" class="signup-form login-form" role="form" method="POST" >
             {{--<input type="hidden" name="timezone" value="" id="userTimezone">--}}
