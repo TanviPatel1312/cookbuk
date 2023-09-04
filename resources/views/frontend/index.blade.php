@@ -2,105 +2,6 @@
 @push('styles')
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
     <style>
-        .grid--content .column--wrapper {
-            display: column;
-            columns: 5;
-            gap: 20;
-            break-inside: avoid;
-        }
-
-        .post--item {
-            break-inside: avoid;
-        }
-
-        .post--masonry {
-            display: block;
-            text-align: center;
-            font-weight: bold;
-            font-size: 30px;
-            margin-top: 100px;
-            margin-bottom: 30px;
-        }
-
-        .grid--content .column--wrapper .post--item img {
-            box-shadow: 0 0 3px 2px #00000021;
-            border-radius: 10px;
-            width: 100%;
-            margin-bottom: 10px;
-        }
-
-        .grid--content .post--title {
-            font-weight: bold;
-            color: #1d2327;
-        }
-
-        .grid--content .post-user {
-            margin: 10px 0;
-        }
-
-        .grid--content .post-user a {
-            display: flex;
-            align-items: center;
-            text-decoration: none;
-        }
-
-        .grid--content .post-user img {
-            border-radius: 100% !important;
-            max-width: 35px;
-            max-height: 35px;
-            margin: 0;
-            margin-bottom: 0 !important;
-        }
-
-        .grid--content .post-user span {
-            margin-left: 10px;
-            color: #949494;
-            font-size: 14px;
-        }
-
-        .grid--content .post-user a:hover {
-            background-color: #f0f0f0;
-            border-radius: 50px;
-        }
-
-        .grid--content {
-            width: 100%;
-            max-width: 1366px;
-            margin: 0 auto;
-            box-sizing: border-box;
-            padding: 40px;
-            box-shadow: 0 0 30px 10px #00000017;
-        }
-
-        @supports (grid-template-rows: masonry) {
-            .grid--content .column--wrapper {
-                display: grid;
-                grid-template-columns: repeat(4), 1fr);
-                grid-template-rows: masonry;
-                grid-auto-flow: dense;
-                align-tracks: stretch;
-            }
-        }
-
-        @media screen and (max-width: 768px) {
-            .grid--content .post-user img {
-                max-width: 20px;
-                max-height: 20px;
-            }
-
-            .grid--content .post-user span {
-                font-size: 11px;
-            }
-
-            .grid--content .post--title {
-                font-size: 12px;
-            }
-
-            .grid--content .column--wrapper {
-                columns: 3;
-            }
-        }
-
         .owl-carousel h4 {
             height: 10rem;
             background: #009688;
@@ -300,8 +201,10 @@
                                         <div class="post--title">{{ ucfirst($value['video_title']) }}</div>
                                         <div class="post-user">
                                             <a href="/blog/" target="_blank" rel="noopener">
+                                                <div class="rounded-circle user-img">
                                                 <img src="{{ getUserCountryFlag($val['users'][$key]['country_id']) }}"
                                                     alt="User Image">
+                                                </div>
                                                 <span>{{ ucfirst($value['video_title']) }}</span>
                                             </a>
                                         </div>
