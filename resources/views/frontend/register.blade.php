@@ -28,7 +28,7 @@
           <div class="col-lg-9 col-md-12">
             <div class="text-center">
               <a href="#"><img src="{{ asset('frontend/images/logo-big.png') }}" alt="" class="img-fluid"></a>
-              <h1 class="login-title mt-80 mb-5">REGISTER</h1>                        
+              <h1 class="login-title mt-50 mb-4">REGISTER</h1>                        
             </div>
             <form class="signup-form" role="form" method="POST" id="signup-form">
               {!! csrf_field() !!}
@@ -149,7 +149,7 @@
                 <input type="hidden" name="timezone" value="" id="userTimezone">
 
               </div>
-              <div class="text-center mt-5">
+              <div class="text-center mt-4">
                 <!-- <a href="#" class="forgot-link">Forgot Password?</a> -->
                 <button type="submit" class="btn btn-default big-btn min-wid-btn">{{tr('submit')}}</button>
               </div>
@@ -180,7 +180,7 @@
                 </ul>
               </div>
             @endif
-            <div class="text-center mt-5">
+            <div class="text-center mt-3">
               <p>Already Have an Account?<a href="{{ route('user.login.form') }}" class="purple-link"> Login</a></p>
             </div>
           </div>
