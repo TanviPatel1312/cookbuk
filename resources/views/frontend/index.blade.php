@@ -2,105 +2,6 @@
 @push('styles')
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
     <style>
-        .grid--content .column--wrapper {
-            display: column;
-            columns: 5;
-            gap: 20;
-            break-inside: avoid;
-        }
-
-        .post--item {
-            break-inside: avoid;
-        }
-
-        .post--masonry {
-            display: block;
-            text-align: center;
-            font-weight: bold;
-            font-size: 30px;
-            margin-top: 100px;
-            margin-bottom: 30px;
-        }
-
-        .grid--content .column--wrapper .post--item img {
-            box-shadow: 0 0 3px 2px #00000021;
-            border-radius: 10px;
-            width: 100%;
-            margin-bottom: 10px;
-        }
-
-        .grid--content .post--title {
-            font-weight: bold;
-            color: #1d2327;
-        }
-
-        .grid--content .post-user {
-            margin: 10px 0;
-        }
-
-        .grid--content .post-user a {
-            display: flex;
-            align-items: center;
-            text-decoration: none;
-        }
-
-        .grid--content .post-user img {
-            border-radius: 100% !important;
-            max-width: 35px;
-            max-height: 35px;
-            margin: 0;
-            margin-bottom: 0 !important;
-        }
-
-        .grid--content .post-user span {
-            margin-left: 10px;
-            color: #949494;
-            font-size: 14px;
-        }
-
-        .grid--content .post-user a:hover {
-            background-color: #f0f0f0;
-            border-radius: 50px;
-        }
-
-        .grid--content {
-            width: 100%;
-            max-width: 1366px;
-            margin: 0 auto;
-            box-sizing: border-box;
-            padding: 40px;
-            box-shadow: 0 0 30px 10px #00000017;
-        }
-
-        @supports (grid-template-rows: masonry) {
-            .grid--content .column--wrapper {
-                display: grid;
-                grid-template-columns: repeat(4), 1fr);
-                grid-template-rows: masonry;
-                grid-auto-flow: dense;
-                align-tracks: stretch;
-            }
-        }
-
-        @media screen and (max-width: 768px) {
-            .grid--content .post-user img {
-                max-width: 20px;
-                max-height: 20px;
-            }
-
-            .grid--content .post-user span {
-                font-size: 11px;
-            }
-
-            .grid--content .post--title {
-                font-size: 12px;
-            }
-
-            .grid--content .column--wrapper {
-                columns: 3;
-            }
-        }
-
         .owl-carousel h4 {
             height: 10rem;
             background: #009688;
@@ -266,9 +167,9 @@
     <!-- / recipe section -->
 
         <!-- Category wise user section -->
-        @if (count($category_videos) > 0)
-            @foreach ($category_videos as $ke => $val)
-                @if ($val['data_cnt'] > 0)
+        @if( count( $category_videos ) > 0 )
+            @foreach( $category_videos as $ke => $val )
+                @if( $val['data_cnt'] > 0 )
                     <section class="cricketer-wrapper ">
                         <div class="container-fluid custom-width-fluid">
                             <div class="row align-items-center">
@@ -276,64 +177,43 @@
                                     <h2 class="section-title">Videos <span class="title-gradient"></span></h2>
                                 </div>
                                 <div class="col-sm-12 col-md-6 col-6 text-right">
-                                    <a href="{{ url('all-countries') }}" class="see-all-link">SEE ALL
-                                        {{-- <img src="{{ asset('frontend/images/arrow-right-blue.png') }}" alt="" class="img-fluid"> --}}</a>
+                                    <a href="{{ url('all-countries') }}" class="see-all-link">SEE ALL {{--<img src="{{ asset('frontend/images/arrow-right-blue.png') }}" alt="" class="img-fluid">--}}</a>
                                 </div>
                             </div>
-                                                                                {{-- <p>{{$val['users'][$key]['name']}}</p> --}}
-                            <div class="grid--content">
-                                <div class="column--wrapper">
-                                    <?php $i = 0; ?>
-                                    @foreach ($val['data'] as $key => $value)
-                                        <?php $i++; ?>
-                                    <div class="post--item">
-                                                <a class="video-block" style="position: relative"
-                                                    href="{{ $value['video_url'] }}">
-                                                    <div class="video-block-main">
-                                                        <video>
-                                                            <source src="{{ $value['video_url'] }}">
-                                                        </video>
-                                                        <i class="fa fa-play"></i>
-                                                    </div>
-                                                </a>
-                                    
-                                        <div class="post--title">{{ ucfirst($value['video_title']) }}</div>
-                                        <div class="post-user">
-                                            <a href="/blog/" target="_blank" rel="noopener">
-                                                <img src="{{ getUserCountryFlag($val['users'][$key]['country_id']) }}"
-                                                    alt="User Image">
-                                                <span>{{ ucfirst($value['video_title']) }}</span>
+                            <div class="row">
+                                <?php $i=0; ?>
+                                @foreach( $val['data'] as $key => $value )
+                                    <?php $i++; ?>
+                                    <div class="col-md-3 col-sm-12 mt-3 pl-1 pr-1">
+                                        <div class="single-streamer" >
+                                            <a class="video-block" style="position: relative"  href="{{ $value['video_url'] }}">
+                                                <div class="video-block-main">
+                                                    <video class="vid-height" height="150" autoplay muted playsinline><source src="{{ $value['video_url'] }}"></video>
+                                                    <i class="fa fa-play"></i>
+                                                </div>
                                             </a>
+                                            <div class="video-user-info flag-set">
+                                                <div class="user-prof-img"><img src="{{getUserCountryFlag($val['users'][$key]['country_id'])}}"></div>
+                                                <div class="user-prof-data">
+                                                    <h4>{{ ucfirst( $value['video_title'] ) }}</h4>
+                                                    {{--<p>{{$val['users'][$key]['name']}}</p>--}}
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
-                                    @if (
-                                    $i == 12 ||
-                                        $i == 28 ||
-                                        $i == 32 ||
-                                        $i == 48 ||
-                                        $i == 52 ||
-                                        $i == 68 ||
-                                        $i == 72 ||
-                                        $i == 88 ||
-                                        $i == 92 ||
-                                        $i == 108 ||
-                                        $i == 124 ||
-                                        $i == 128 ||
-                                        $i == 144)
-                                    <div class="col-md-12 col-sm-12 mt-3 pl-1 pr-1 banner-ad">
-                                        Google Ad Here
-                                    </div>
-                                @endif
-                            @endforeach
-                                </div>
-                                
+                                    @if($i==12 || $i==28 || $i==32 || $i==48 || $i==52 || $i==68 || $i==72 || $i==88 || $i==92 || $i==108 || $i==124 || $i==128 || $i==144)
+                                        <div class="col-md-12 col-sm-12 mt-3 pl-1 pr-1 banner-ad">
+                                            Google Ad Here
+                                        </div>
+                                    @endif
+                                @endforeach
                             </div>
                         </div>
                     </section>
-                @endif
-            @endforeach
-        @endif
-        <!-- / Category wise User section -->
+            @endif
+        @endforeach
+    @endif
+    <!-- / Category wise User section -->
     </div>
 @endsection
 @section('page-script')
