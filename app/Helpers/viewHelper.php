@@ -1734,7 +1734,7 @@ function getLoginIpUserTimezone()
 {
     // IP address
     $user_ip = request()->ip();
-    $userIP = '$user_ip';
+    $userIP = $user_ip;
 
 // API end URL
 $apiURL = 'https://api.ipbase.com/v1/json/' . $userIP;
@@ -1754,14 +1754,14 @@ $apiURL = 'https://api.ipbase.com/v1/json/' . $userIP;
 // Retrieve IP data from API response
     $ipData = json_decode($apiResponse, true);
     if (!empty($ipData)) {
-        $country_code = $ipData['country_code'];
-        $country_name = $ipData['country_name'];
-        $region_code = $ipData['region_code'];
-        $region_name = $ipData['region_name'];
-        $city = $ipData['city'];
-        $zip_code = $ipData['zip_code'];
-        $latitude = $ipData['latitude'];
-        $longitude = $ipData['longitude'];
+        // $country_code = $ipData['country_code'];
+        // $country_name = $ipData['country_name'];
+        // $region_code = $ipData['region_code'];
+        // $region_name = $ipData['region_name'];
+        // $city = $ipData['city'];
+        // $zip_code = $ipData['zip_code'];
+        // $latitude = $ipData['latitude'];
+        // $longitude = $ipData['longitude'];
         $time_zone = $ipData['time_zone'];
         return $time_zone;
     }
