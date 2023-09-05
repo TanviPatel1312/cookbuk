@@ -13,6 +13,8 @@
             margin: 10px;
             border-radius: 10px;
         }
+
+
     </style>
 @endpush
 @section('content')
@@ -167,6 +169,26 @@
     <!-- / recipe section -->
 
         <!-- Category wise user section -->
+        <!-- Video Modal -->
+        <div class="modal fade" id="videoModal" tabindex="-1" role="dialog" aria-labelledby="videoModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="videoModalLabel">Video Player</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <video id="modalVideo" controls>
+                            <source src="" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         @if (count($category_videos) > 0)
             @foreach ($category_videos as $ke => $val)
                 @if ($val['data_cnt'] > 0)
@@ -188,8 +210,7 @@
                                     @foreach ($val['data'] as $key => $value)
                                         <?php $i++; ?>
                                     <div class="post--item">
-                                                <a class="video-block" style="position: relative"
-                                                    href="{{ $value['video_url'] }}">
+                                                <a class="video-block" style="" href="{{ $value['video_url'] }}">
                                                     <div class="video-block-main">
                                                         <video>
                                                             <source src="{{ $value['video_url'] }}">
@@ -197,15 +218,14 @@
                                                         <i class="fa fa-play"></i>
                                                     </div>
                                                 </a>
-                                    
                                         <div class="post--title">{{ ucfirst($value['video_title']) }}</div>
                                         <div class="post-user">
                                             <a href="/blog/" target="_blank" rel="noopener">
                                                 <div class="rounded-circle user-img">
                                                 <img src="{{ getUserCountryFlag($val['users'][$key]['country_id']) }}"
-                                                    alt="User Image">
+                                                    alt="country flag">
                                                 </div>
-                                                <span>{{ ucfirst($value['video_title']) }}</span>
+                                                <span>{{ ucfirst($value['video_user_name']) }}</span>
                                             </a>
                                         </div>
                                     </div>
@@ -263,6 +283,21 @@
                     }
                 }
             })
+            function openVideoModal(videoUrl) {
+        const modalVideo = document.getElementById('modalVideo');
+        modalVideo.src = videoUrl;
+
+        $('#videoModal').modal('show');
+    }
+
+    // Attach click event listeners to your video links
+    document.querySelectorAll('.video-block').forEach(function (videoLink) {
+        videoLink.addEventListener('click', function (event) {
+            event.preventDefault();
+            const videoUrl = this.href;
+            openVideoModal(videoUrl);
+        });
+    });
         });
     </script>
 @endsection

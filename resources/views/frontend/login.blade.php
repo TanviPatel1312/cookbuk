@@ -20,16 +20,16 @@
             <h1 class="login-title mt-50 mb-3">LOGIN</h1>                        
           </div>
           <form name="formLogin" id="formLogin" class="signup-form login-form" role="form" method="POST" >
-            {{--<input type="hidden" name="timezone" value="" id="userTimezone">--}}
             <label class="form-label">Current Timezone <span class="valError">*</span></label>
             <div class="input-group input-border mb-3">
               <div class="input-group-prepend">
                 <span class="input-group-text input-prepend"><img src="{{asset('frontend/images/timer-icon.png')}}" alt="" class="img-fluid"></span>
               </div>
               <select name="timezone" id="timezone" class="form-control custom-select border-0" autocomplete="off" required>
+                <?php $userIpTimeZone = getLoginIpUserTimezone();?>
                 <option value="">Select Timezone</option>
                 @foreach( $timezones as $key => $value )
-                  <option <?php if( $value['timezone'] == $userTimezone ) { echo "Selected"; } ?> value="{{ $value['timezone'] }}">({{$value['utc']}}) {{ $value['timezone']}}</option>
+                  <option <?php if( $value['timezone'] == $userIpTimeZone ) { echo "Selected"; } ?> value="{{ $value['timezone'] }}">({{$value['utc']}}) {{ $value['timezone']}}</option>
                 @endforeach
               </select>
             </div>

@@ -1730,7 +1730,42 @@ function ip_info($ip = NULL, $purpose = "location", $deep_detect = TRUE)
     }
     return $output;
 }
+function getLoginIpUserTimezone()
+{
+    // IP address
+    $user_ip = request()->ip();
+    $userIP = '$user_ip';
 
+// API end URL
+$apiURL = 'https://api.ipbase.com/v1/json/' . $userIP;
+
+// Create a new cURL resource with URL
+    $ch = curl_init($apiURL);
+
+// Return response instead of outputting
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+
+// Execute API request
+    $apiResponse = curl_exec($ch);
+
+// Close cURL resource
+    curl_close($ch);
+
+// Retrieve IP data from API response
+    $ipData = json_decode($apiResponse, true);
+    if (!empty($ipData)) {
+        $country_code = $ipData['country_code'];
+        $country_name = $ipData['country_name'];
+        $region_code = $ipData['region_code'];
+        $region_name = $ipData['region_name'];
+        $city = $ipData['city'];
+        $zip_code = $ipData['zip_code'];
+        $latitude = $ipData['latitude'];
+        $longitude = $ipData['longitude'];
+        $time_zone = $ipData['time_zone'];
+        return $time_zone;
+    }
+}
 function getLoginIpTimezone()
 {
     // IP address
@@ -1786,6 +1821,6 @@ function getUserName($id)
 }
 function getUserCountryFlag($id)
 {
-    $flag = Country::select('flag')->where('id', $id)->first();
+    $flag = Country::select('flag','name')->where('id', $id)->first();
     return $flag['flag'];
 }

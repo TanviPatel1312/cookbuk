@@ -185,7 +185,7 @@ class HomeController extends Controller {
         }
 
         $getCategoryVideos = DB::table('users')
-            ->select('*','users.id as users_userid','users.unique_id as users_unique_id','user_videos.id as video_id','user_videos.video_path as video_path')
+            ->select('*','users.id as users_userid','users.unique_id as users_unique_id','users.name as users_name','user_videos.id as video_id','user_videos.video_path as video_path')
             ->join('user_videos', 'user_videos.user_id', '=', 'users.id')
             ->where([
                 [ 'users.id', '!=', Auth::id() ],
@@ -226,6 +226,7 @@ class HomeController extends Controller {
                     'video_title' => $video->title,
                     'video_url' => $video->video_path,
                     'encryptVideoId' => Crypt::encrypt($video->video_id),
+                    'video_user_name' => $video->users_name
                 );
             }
             $category_videos[] = array
