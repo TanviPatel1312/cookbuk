@@ -94,8 +94,9 @@
                     <div class="input-group-prepend">
                       <span class="input-group-text input-prepend"><img src="{{ asset('frontend/images/flag-icon.png') }}" alt="" class="img-fluid"></span>
                     </div>
+                    <?php $data = getLoginIpUserTimezone(); $userCountry = !empty($data['county_name']) ? $data['county_name'] : 'Select Country' ?>
                     <select name="country" id="country" data-url="{{ route('get.country') }}" data-clear="#state" class="form-control custom-select border-0 country-select2" autocomplete="off">
-                      <option selected disabled>Select Country</option>
+                      <option selected>{{$userCountry}}</option>
                     </select>
                   </div>
                   <div id="div-country"></div>

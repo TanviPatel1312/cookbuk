@@ -25,8 +25,8 @@
               <div class="input-group-prepend">
                 <span class="input-group-text input-prepend"><img src="{{asset('frontend/images/timer-icon.png')}}" alt="" class="img-fluid"></span>
               </div>
+              <?php $data = getLoginIpUserTimezone(); $userIpTimeZone = $data['timezone']?>
               <select name="timezone" id="timezone" class="form-control custom-select border-0" autocomplete="off" required>
-                <?php $userIpTimeZone = getLoginIpUserTimezone();?>
                 <option value="">Select Timezone</option>
                 @foreach( $timezones as $key => $value )
                   <option <?php if( $value['timezone'] == $userIpTimeZone ) { echo "Selected"; } ?> value="{{ $value['timezone'] }}">({{$value['utc']}}) {{ $value['timezone']}}</option>

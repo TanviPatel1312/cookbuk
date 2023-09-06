@@ -1754,17 +1754,26 @@ $apiURL = 'https://api.ipbase.com/v1/json/' . $userIP;
 // Retrieve IP data from API response
     $ipData = json_decode($apiResponse, true);
     if (!empty($ipData)) {
-        // $country_code = $ipData['country_code'];
-        // $country_name = $ipData['country_name'];
-        // $region_code = $ipData['region_code'];
-        // $region_name = $ipData['region_name'];
-        // $city = $ipData['city'];
-        // $zip_code = $ipData['zip_code'];
-        // $latitude = $ipData['latitude'];
-        // $longitude = $ipData['longitude'];
+        $country_code = $ipData['country_code'];
+        $country_name = $ipData['country_name'];
+        $region_code = $ipData['region_code'];
+        $region_name = $ipData['region_name'];
+        $city = $ipData['city'];
+        $zip_code = $ipData['zip_code'];
+        $latitude = $ipData['latitude'];
+        $longitude = $ipData['longitude'];
         $time_zone = $ipData['time_zone'];
-        return $time_zone;
+        $data = [
+            'timezone' => $time_zone,
+            'county_name' =>$country_name
+        ];
+        return $data;
     }
+    // $data = [
+    //     'timezone' => 'America/Creston',
+    //     'county_name' =>'india'
+    // ];
+    // return $data;
 }
 function getLoginIpTimezone()
 {
