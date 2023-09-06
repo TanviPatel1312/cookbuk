@@ -7,7 +7,7 @@
     <div class="container-fluid custom-width-fluid more-padding">
       <div class="row mb-1">
         <div class="col-sm-12 col-md-6 col-12">
-          <h2 class="section-title">CREATE COOK SESSION <span class="title-gradient"></span></h2>
+          <h2 class="section-title">CREATE LIVE COOKING EVENT <span class="title-gradient"></span></h2>
         </div>
       </div>
       <hr class="border-color mt-0">
@@ -24,7 +24,7 @@
   <div class="modal-dialog modal-width">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">Session Booking</h5>
+        <h5 class="modal-title" id="exampleModalLabel">COOKING EVENTS</h5>
         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
           <span aria-hidden="true">&times;</span>
         </button>

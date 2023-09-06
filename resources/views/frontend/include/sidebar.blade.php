@@ -24,7 +24,7 @@
     <div class="modal-dialog modal-width">
       <div class="modal-content modal-color">
         <div class="modal-header">
-          <h5 class="modal-title" id="exampleModalLabel">CREATE COOK SESSION</h5>
+          <h5 class="modal-title" id="exampleModalLabel">Create Live Cooking Event</h5>
           <button type="button" class="close" data-dismiss="modal" aria-label="Close">
             <span aria-hidden="true">&times;</span>
           </button>

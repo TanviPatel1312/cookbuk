@@ -5,7 +5,7 @@
   <!-- inner page content -->
   <section class="inner-page-wrap pay-per-minute-wrapper">
     <div class="container">
-      <h2 class="box-title">SAVED SESSIONS</h2>
+      <h2 class="box-title">SAVED EVENTS</h2>
 
       <div id="wishlist-data-section">
         @if( count( $session_list ) > 0 )

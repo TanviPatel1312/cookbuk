@@ -7,7 +7,7 @@
   <!-- inner page content -->
   <section class="inner-page-wrap pay-per-minute-wrapper">
     <div class="container">
-      <h2 class="box-title">MY BOOKING LIST OF SESSION</h2>
+      <h2 class="box-title">TICKETS FOR LIVE COOKING EVENTS</h2>
 
       @if( count( $session_list ) > 0 )
         @foreach( $session_list as $key => $value )

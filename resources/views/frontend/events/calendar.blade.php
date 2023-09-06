@@ -6,7 +6,7 @@
       <div class="container-fluid custom-width-fluid more-padding">
         <div class="row mb-1">
           <div class="col-sm-12 col-md-8 col-12">
-            <h2 class="section-title">SESSION BOOKING <span class="title-gradient"></span></h2>
+            <h2 class="section-title">COOKING EVENTS <span class="title-gradient"></span></h2>
           </div>
         </div>
         <hr class="border-color mt-0">
