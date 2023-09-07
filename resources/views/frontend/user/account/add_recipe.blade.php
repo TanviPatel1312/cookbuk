@@ -20,31 +20,69 @@
               <input type="hidden" name="id" id="id" value="{{ Auth::id() }}">
               <div class="row">
                 <div class="col-md-6">
-                  <label class="form-label">Title <span class="valError">*</span></label>
+                  <label class="form-label">Title Of Recipe <span class="valError">*</span></label>
                   <div class="input-group  mb-3">
                     <input type="text" name="title" id="title" class="form-control  input-border"
                            placeholder="Recipe title">
                   </div>
                 </div>
                 <div class="col-md-6">
-                  <label class="form-label">Cuisine <span class="valError">*</span></label>
+                  <label class="form-label">Meal<span class="valError">*</span></label>
                   <div class="input-group mb-3">
-                    <?php
-
-                    $occupations = DB::table('occupations')->where('status', 1)->get();
-                    ?>
-                    <select name="select_category" id="select_category"
-                            class="form-control custom-select input-border " autocomplete="off">
-                      <option value="" selected disabled>Select Type</option>
-                      @foreach( $occupations as  $occupation )
-                        <option <?php if ($occupation->id == Auth::user()->occupation) {
-                          echo "Selected";
-                        } ?> value="{{$occupation->id}}">{{ $occupation->name or '' }}</option>
+                    <select name="meal[]" id="meal" class="form-control custom-select input-border" autocomplete="off" multiple>
+                      <option disabled hidden selected>Select Meal</option>
+                      @foreach( $meal as $key => $value )
+                        <option value="{{ $value['id'] }}">{{ ucfirst( $value['meal_name'] ) }}</option>
                       @endforeach
                     </select>
                   </div>
                 </div>
-
+                <div class="col-md-6">
+                  <label class="form-label">Dish<span class="valError">*</span></label>
+                  <div class="input-group mb-3"> 
+                    <select name="dish" id="dish" class="form-control custom-select input-border" autocomplete="off">
+                      <option selected disabled>Select Dish</option>
+                      @foreach( $dish as $key => $value )
+                        <option value="{{ $value['id'] }}">{{ ucfirst( $value['dish_name'] ) }}</option>
+                      @endforeach
+                    </select>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Diet <span class="valError">*</span></label>
+                  <div class="input-group mb-3">
+                    <select name="diet[]" id="diet" class="form-control custom-select input-border" autocomplete="off" multiple>
+                      <option selected disabled>Select Diet</option>
+                      @foreach( $diet as $key => $value )
+                        <option value="{{ $value['id'] }}">{{ ucfirst( $value['diet_name'] ) }}</option>
+                      @endforeach
+                    </select>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Cuisine <span class="valError">*</span></label>
+                  <div class="input-group mb-3">
+                    <select name="cuisine[]" id="cuisine" class="form-control custom-select input-border" autocomplete="off" multiple>
+                      <option selected disabled>Select Diet</option>
+                      @foreach( $cuisine as $key => $value )
+                        <option value="{{ $value['id'] }}">{{ ucfirst( $value['cuisine_name'] ) }}</option>
+                      @endforeach
+                    </select>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Spice Level <span class="valError">*</span></label>
+                  <div class="input-group mb-3">
+                    <select name="select_spice_level" id="select_spice_level"
+                            class="form-control custom-select input-border " autocomplete="off">
+                      <option value="" selected disabled>Select Spice Level</option>
+                      <option value="Mild">Mild - 🌶</option>
+                      <option value="Medium">Medium - 🌶️🌶</option>
+                      <option value="Hot">Hot- 🌶️🌶️🌶</option>
+                      <option value="Very Hot">Very Hot- 🌶️🌶️🌶️🌶</option>
+                    </select>
+                  </div>
+                </div>
                 <div class="col-md-6">
                   <label class="form-label">Preparation Time (In Minutes)<span
                             class="valError">*</span></label>
@@ -71,7 +109,7 @@
                            placeholder="Cooling Time (In Minutes)">
                   </div>
                 </div>
-
+                
                 <div class="col-md-6">
                   <label class="form-label">Course<span class="valError">*</span></label>
                   <div class="input-group mb-3">
@@ -201,8 +239,11 @@
     }
 
     $(document).ready(function () {
-      $('#occupation').select2();
+      $('#meal').select2();
+      $('#diet').select2();
+      $('#cuisine').select2();
 
+      $('#occupation').select2();
       // Upload recipe form validation
       $("#add_recipe").validate({
         errorClass: "valError",
@@ -236,6 +277,21 @@
           },
           calories: {
             required: true,
+          },
+          select_spice_level: {
+            required: true,
+          },
+          dish: {
+            required: true,
+          },
+          diet: {
+            required: true,
+          },
+          meal: {
+            required: true,
+          },
+          cuisine: {
+            required: true,
           }
         },
         messages: {
@@ -262,6 +318,21 @@
           },
           calories:{
             required: "Calories are required!"
+          },
+          select_spice_level:{
+            required: "Calories are required!"
+          },
+          dish: {
+            required: "Dish are required!"
+          },
+          diet: {
+            required: "Diet are required!"
+          },
+          meal: {
+            required: "Meal are required!"
+          },
+          cuisine: {
+            required: "Cuisine are required!"
           }
         }
       });

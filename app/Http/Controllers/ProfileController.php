@@ -25,6 +25,10 @@ use App\Ethnicities;
 use App\State;
 use App\City;
 use App\Country;
+use App\Cuisine;
+use App\Diet;
+use App\Dish;
+use App\Meal;
 use Carbon\Carbon;
 use DateTime;
 use App\Traits\CategoriesTrait;
@@ -422,18 +426,22 @@ class ProfileController extends Controller {
     public function userAddRecipes(Request $request)
     {
         $occupations = Occupation::all()->toArray();
+        $diet = Diet::all()->toArray();
+        $dish = Dish::all()->toArray();
+        $meal = Meal::all()->toArray();
+        $cuisine = Cuisine::all()->toArray();
         $data['occupations']=$occupations;
-        return view('frontend.user.account.add_recipe')->with($data);
+        return view('frontend.user.account.add_recipe')->with( ['diet' => $diet, 'dish'=> $dish,'meal'=>$meal,'cuisine'=>$cuisine]);
     }
 
     public function addRecipe(Request $request)
     {
         DB::beginTransaction();
-
+        // serialize
         $model = new UserRecipe();
         $model->user_id = $request->id;
         $model->title = $request->title;
-        $model->category_id = $request->select_category;
+        $model->category_id = '1';
         $model->prep_time = $request->prep_time;
         $model->cook_time = $request->cook_time;
         $model->cool_time = $request->cool_time;
@@ -445,7 +453,11 @@ class ProfileController extends Controller {
         $model->ingredients = $request->ingredient_data;
         $model->instructions = $request->instruction_data;
         $model->nutrition = $request->nutrition_data;
-
+        $model->spice_level = $request->select_spice_level;
+        $model->dish = $request->dish;
+        $model->meal = implode(',',$request->meal);
+        $model->diet = implode(',',$request->diet);
+        $model->cuisine = implode(',',$request->cuisine);
        $image = $request->file('image');
         // Upload Feature Image
         if( $request->hasFile('image') ) {
@@ -475,10 +487,32 @@ class ProfileController extends Controller {
             [ "id", "!=", 0 ],
             [ "status", 1 ],
         ])->get();
-
+        $mealArray = explode(',',$recipe[0]['meal']);
+        foreach($mealArray as $m)
+        {
+           $data = Meal::where('id',$m)->first();
+           $mealData[] = $data['meal_name'];
+        }
+        $dietArray = explode(',',$recipe[0]['diet']);
+        foreach($dietArray as $d)
+        {
+           $data = Diet::where('id',$d)->first();
+           $dietData[] = $data['diet_name'];
+        }
+        $cuisineArray = explode(',',$recipe[0]['cuisine']);
+        foreach($cuisineArray as $c)
+        {
+           $data = Cuisine::where('id',$c)->first();
+           $cuisineData[] = $data['cuisine_name'];
+        }
+        $dish = Dish::get();
+        $diet = Diet::all()->toArray();
+        $meal = Meal::all()->toArray();
+        $cuisine = Cuisine::all()->toArray();    
         return view('frontend.user.account.edit_recipe')
             ->with('recipe', $recipe)
-            ->with('occupations' , $occupations);
+            ->with('occupations' , $occupations)
+            ->with(['dish'=>$dish,'diet'=>$diet,'dietData'=>$dietData,'mealData'=>$mealData,'meal'=>$meal,'cuisine'=>$cuisine,'cuisineData'=>$cuisineData]);
 
     }
     public function viewRecipe($id)
@@ -507,7 +541,10 @@ class ProfileController extends Controller {
         $model->ingredients = $request->ingredient_data;
         $model->instructions = $request->instruction_data;
         $model->nutrition = $request->nutrition_data;
-
+        $model->dish = $request->dish;
+        $model->meal = implode(',',$request->meal);
+        $model->diet = implode(',',$request->diet);
+        $model->cuisine = implode(',',$request->cuisine);
         $image = $request->file('image');
         // Upload Feature Image
         if( $request->hasFile('image') ) {

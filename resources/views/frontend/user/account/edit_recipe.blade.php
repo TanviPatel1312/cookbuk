@@ -45,7 +45,50 @@
                     </select>
                   </div>
                 </div>
-
+                <div class="col-md-6">
+                  <label class="form-label">Meal <span class="valError">*</span></label>
+                  <div class="input-group mb-3">
+                    <select name="meal[]" id="meal" class="form-control custom-select input-border" autocomplete="off" multiple>
+                      <option disabled hidden>Select Meal</option>
+                      @foreach( $meal as $key => $value )
+                        <option   value="{{ $value['id'] }}" @if(in_array($value['meal_name'],$mealData)) selected @endif>{{ ucfirst( $value['meal_name'] ) }}</option>
+                      @endforeach
+                    </select>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Dish<span class="valError">*</span></label>
+                  <div class="input-group mb-3"> 
+                    <select name="dish" id="dish" class="form-control custom-select input-border" autocomplete="off">
+                      <option selected disabled>Select Dish</option>
+                      @foreach( $dish as $key => $value )
+                        <option value="{{ $value['id'] }}" @if($recipe[0]['dish']==$value['id']) selected @endif>{{ ucfirst( $value['dish_name'] ) }}</option>
+                      @endforeach
+                    </select>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label"> Diet<span class="valError">*</span></label>
+                  <div class="input-group mb-3">
+                    <select name="diet[]" id="diet" class="form-control custom-select input-border" autocomplete="off" multiple>
+                      <option disabled hidden>Select Diet</option>
+                      @foreach( $diet as $key => $value )
+                        <option   value="{{ $value['id'] }}" @if(in_array($value['diet_name'],$dietData)) selected @endif>{{ ucfirst( $value['diet_name'] ) }}</option>
+                      @endforeach
+                    </select>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label"> Cuisine<span class="valError">*</span></label>
+                  <div class="input-group mb-3">
+                    <select name="cuisine[]" id="cuisine" class="form-control custom-select input-border" autocomplete="off" multiple>
+                      <option disabled hidden>Select Cuisine</option>
+                      @foreach( $cuisine as $key => $value )
+                        <option   value="{{ $value['id'] }}" @if(in_array($value['cuisine_name'],$cuisineData)) selected @endif>{{ ucfirst( $value['cuisine_name'] ) }}</option>
+                      @endforeach
+                    </select>
+                  </div>
+                </div>
                 <div class="col-md-6">
                   <label class="form-label">Preparation Time (In Minutes)<span
                             class="valError">*</span></label>
@@ -204,6 +247,9 @@
     }
 
     $(document).ready(function () {
+      $('#meal').select2();
+      $('#diet').select2();
+      $('#cuisine').select2();
       $('#occupation').select2();
 
       // Upload recipe form validation
@@ -239,6 +285,18 @@
           },
           calories: {
             required: true,
+          },
+          dish: {
+            required: true,
+          },
+          diet: {
+            required: true,
+          },
+          meal: {
+            required: true,
+          },
+          cuisine: {
+            required: true,
           }
         },
         messages: {
@@ -265,6 +323,18 @@
           },
           calories:{
             required: "Calories are required!"
+          },
+          dish: {
+            required: "Dish are required!"
+          },
+          diet: {
+            required: "Diet are required!"
+          },
+          meal: {
+            required: "Meal are required!"
+          },
+          cuisine: {
+            required: "Cuisine are required!"
           }
         }
       });
