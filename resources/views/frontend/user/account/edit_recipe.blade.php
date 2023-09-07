@@ -90,6 +90,19 @@
                   </div>
                 </div>
                 <div class="col-md-6">
+                  <label class="form-label">Spice Level<span class="valError">*</span></label>
+                  <div class="input-group mb-3">
+                    <select name="select_spice_level" id="select_spice_level"
+                            class="form-control custom-select input-border " autocomplete="off">
+                      <option value="" selected disabled>Select Spice Level</option>
+                      <option value="Mild" @if($recipe[0]['spice_level'] == 'Mild') selected @endif>Mild - 🌶</option>
+                      <option value="Medium" @if($recipe[0]['spice_level'] == 'Medium') selected @endif>Medium - 🌶️🌶</option>
+                      <option value="Hot" @if($recipe[0]['spice_level'] == 'Hot') selected @endif>Hot- 🌶️🌶️🌶</option>
+                      <option value="Very Hot" @if($recipe[0]['spice_level'] == 'Very Hot') selected @endif>Very Hot- 🌶️🌶️🌶️🌶</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="col-md-6">
                   <label class="form-label">Preparation Time (In Minutes)<span
                             class="valError">*</span></label>
                   <div class="input-group mb-3">
