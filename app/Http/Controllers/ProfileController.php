@@ -541,6 +541,7 @@ class ProfileController extends Controller {
         $model->ingredients = $request->ingredient_data;
         $model->instructions = $request->instruction_data;
         $model->nutrition = $request->nutrition_data;
+        $model->spice_level = $request->select_spice_level;
         $model->dish = $request->dish;
         $model->meal = implode(',',$request->meal);
         $model->diet = implode(',',$request->diet);
