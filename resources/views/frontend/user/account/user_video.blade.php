@@ -59,7 +59,7 @@
       position: relative;
       z-index: 1;
     }
-    .div-video i {
+    .div-video .fa-play {
       position: absolute;
       color: #fff;
       align-items: center;
@@ -73,6 +73,18 @@
     }
     .dropdown2 a:hover {background-color: #f1f1f1}
     .show {display:block;}
+    .action-dropdown {
+      position: absolute;
+      top:0px;
+      right: 0px;
+    }
+    .action-dropdown .dropdown-menu{
+      min-width: 100px;
+      left: inherit!important;
+      right: 0px;
+      margin-top: 0px!important;
+    }
+    
   </style>
   <div id="main-content">
     <!-- inner page content -->
@@ -100,21 +112,35 @@
                       <source src="{{ $value['video_path'] }}">
                     </video>
                   </a>
+
+                  <div class="dropdown action-dropdown">
+                    <a class="btn btn-light" href="#" role="button" data-toggle="dropdown" aria-expanded="false">
+                      <i class="fa fa-ellipsis-v"></i>
+                    </a>
+                  
+                    <div class="dropdown-menu">
+                      <a class="dropdown-item edit" href="javascript:;" id="{{ $value['id'] }}">Edit</a>
+                      <a class="dropdown-item delete-video" href="javascript:;" id="{{ $value['id'] }}">Delete</a>
+                    </div>
+                  </div>
+
                   <!-- three dot menu -->
-                  <div class="dropdown2">
+                  {{-- <div class="dropdown2">
                     <!-- three dots -->
+                   
+
                     <ul class="dropbtn icons btn-right showLeft" onclick="showDropdown({{$i}})">
                       <li></li>
                       <li></li>
                       <li></li>
-                    </ul>
+                    </ul> --}}
                     <!-- menu -->
-                    <div id="myDropdown-{{$i}}" class="dropdown-content">
+                    {{-- <div id="myDropdown-{{$i}}" class="dropdown-content"> --}}
                       {{--<a href="#home">Watch</a>--}}
-                      <a href="javascript:;" id="{{ $value['id'] }}" class="edit">Edit</a>
-                      <a id="{{ $value['id'] }}"  class="delete-video" href="javascript:;">Delete</a>
-                    </div>
-                  </div>
+                      {{-- <a href="javascript:;" id="{{ $value['id'] }}" class="edit">Edit</a>
+                      <a id="{{ $value['id'] }}"  class="delete-video" href="javascript:;">Delete</a> --}}
+                    {{-- </div> --}}
+                  {{-- </div> --}}
                 </div>
                 <h4 class="sml-ttl">{{ ucWords( $value['title'] ) }}</h4>
                 <h6>{{ucWords( getOccupation($value['category_id']) )}}</h6>
@@ -141,8 +167,8 @@
             <span aria-hidden="true">×</span>
           </button>
         </div>
-        <div class="modal-body">
-          <form name="add_video" id="add_video" method="post" enctype="multipart/form-data">
+        <div class="modal-body p-4 overflow-auto">
+          <form name="add_video" id="add_video" method="post" enctype="multipart/form-data" class="overflow-hidden md-form">
             <div class="profile-details">
               <div class="profile-box pt-0">
                 <p>Title of Video</p>
@@ -166,6 +192,42 @@
                 </ul>
                 <div id="div-select_category"></div>
               </div>
+                <label class="form-label">Meal<span class="valError">*</span></label>
+                <div class="input-group mb-3">
+                  <select name="meal[]" id="meal" class="form-control custom-select border-0" autocomplete="off" multiple>
+                    <option disabled selected>Select Meal</option>
+                    @foreach( $meal as $key => $value )
+                      <option value="{{ $value['id'] }}">{{ ucfirst( $value['meal_name'] ) }}</option>
+                    @endforeach
+                  </select>
+                </div>
+                <label class="form-label">Dish<span class="valError">*</span></label>
+                <div class="input-group mb-3"> 
+                  <select name="dish" id="dish" class="form-control custom-select input-border" autocomplete="off">
+                    <option selected disabled>Select Dish</option>
+                    @foreach( $dish as $key => $value )
+                      <option value="{{ $value['id'] }}">{{ ucfirst( $value['dish_name'] ) }}</option>
+                    @endforeach
+                  </select>
+                </div>
+                <label class="form-label">Diet <span class="valError">*</span></label>
+                <div class="input-group mb-3">
+                  <select name="diet[]" id="diet" class="form-control custom-select input-border" autocomplete="off" multiple>
+                    <option selected disabled>Select Diet</option>
+                    @foreach( $diet as $key => $value )
+                      <option value="{{ $value['id'] }}">{{ ucfirst( $value['diet_name'] ) }}</option>
+                    @endforeach
+                  </select>
+                </div>
+                <label class="form-label">Cuisine <span class="valError">*</span></label>
+                <div class="input-group mb-3">
+                  <select name="cuisine[]" id="cuisine" class="form-control custom-select input-border" autocomplete="off" multiple>
+                    <option selected disabled>Select Diet</option>
+                    @foreach( $cuisine as $key => $value )
+                      <option value="{{ $value['id'] }}">{{ ucfirst( $value['cuisine_name'] ) }}</option>
+                    @endforeach
+                  </select>
+                </div>
               <div class="profile-box">
                 <p>Select Video <span>(Maximum size: 250MB)</span></p>
                 <ul class="user-data">
@@ -174,7 +236,7 @@
                 <div id="div-video"></div>
               </div>
               <div id="videoSourceWrapper" style="display: none">
-                <video style="width: 100%;" controls>
+                <video style="width: 100%;height: 300px;" controls>
                   <source id="videoSource" src="" />
                 </video>
               </div>
@@ -205,8 +267,8 @@
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
-        <div class="modal-body">
-          <form method="POST" name="edit-form" id="edit-form" enctype="multipart/form-data">
+        <div class="modal-body p-4 overflow-auto">
+          <form method="POST" name="edit-form" id="edit-form" enctype="multipart/form-data" class="overflow-hidden md-form">
             <input type="hidden" name="edit_id" id="edit_id">
             <input type="hidden" name="video_path" value="" id="video_path">
 
@@ -229,13 +291,48 @@
               </select>
             </div>
             <div id="edit_div-select_category"></div>
-
+              <label class="form-label">Meal <span class="valError">*</span></label>
+              <div class="input-group mb-3">
+                <select name="edit_meal[]" id="edit_meal" class="form-control custom-select input-border" autocomplete="off" multiple>
+                  <option disabled hidden>Select Meal</option>
+                  @foreach( $meal as $key => $value )
+                      <option value="{{ $value['id'] }}">{{ ucfirst( $value['meal_name'] ) }}</option>
+                    @endforeach
+                </select>
+              </div>
+              <label class="form-label">Dish<span class="valError">*</span></label>
+              <div class="input-group mb-3"> 
+                <select name="edit_dish" id="edit_dish" class="form-control custom-select input-border" autocomplete="off">
+                  <option selected disabled>Select Dish</option>
+                  @foreach( $dish as $key => $value )
+                      <option value="{{ $value['id'] }}">{{ ucfirst( $value['dish_name'] ) }}</option>
+                    @endforeach
+                </select>
+              </div>
+              <label class="form-label"> Diet<span class="valError">*</span></label>
+              <div class="input-group mb-3">
+                <select name="edit_diet[]" id="edit_diet" class="form-control custom-select input-border" autocomplete="off" multiple>
+                  <option disabled hidden>Select Diet</option>
+                  @foreach( $diet as $key => $value )
+                  <option value="{{ $value['id'] }}">{{ ucfirst( $value['diet_name'] ) }}</option>
+                @endforeach
+                </select>
+              </div>
+              <label class="form-label"> Cuisine<span class="valError">*</span></label>
+              <div class="input-group mb-3">
+                <select name="edit_cuisine[]" id="edit_cuisine" class="form-control custom-select input-border" autocomplete="off" multiple>
+                  <option disabled hidden>Select Cuisine</option>
+                  @foreach( $cuisine as $key => $value )
+                      <option value="{{ $value['id'] }}">{{ ucfirst( $value['cuisine_name'] ) }}</option>
+                    @endforeach
+                </select>
+              </div>
             <label class="form-label">Video <span>(Maximum size: 200MB)</span></label>
             <div class="input-group input-border mb-3">
               <input type="file" name="edit_video" id="edit_video" class="form-control border-0" accept="video/*" >
             </div>
             <div id="edit_videoSourceWrapper">
-              <video style="width: 100%;" controls>
+              <video style="width: 100%; height:500px" controls>
                 <source id="edit_videoSource" src="" />
               </video>
             </div>
@@ -307,6 +404,9 @@
     // Open Add new video popup modal
     $(document).on( 'click', '.add-video', function(e) {
       e.preventDefault();
+      $('#meal').select2();
+      $('#diet').select2();
+      $('#cuisine').select2();
       var id = $(this).attr("id");
 
       $.ajax({
@@ -437,17 +537,35 @@
         dataType: "JSON",
         success: function( resp )
         {
-          console.log( resp );
           if( resp.error == false ) {
             var data = resp.data;
             var $source = $('#edit_videoSource');
             $("#edit_id").val( data.id );
             $("#video_path").val( data.video_path );
             $("#edit_title").val( data.title );
+            $("#edit_dish").val( data.dish );
+            $("#edit_diet").val( data.diet );
+          const split_meal = data.meal.split(",");
+          const split_diet = data.diet.split(",");
+          const split_cuisine = data.cuisine.split(",");
+           $("#edit_meal").val(split_meal );
+           $("#edit_diet").val(split_diet );
+           $("#edit_cuisine").val(split_cuisine );
+        
             //$("#edit_videoSource").src( data.video_path );
             $source[0].src = data.video_path;
             $source.parent()[0].load();
             $('#edit_select_category option[value="' +  data.category_id +'"]').prop("selected", true);
+            $('#edit_dish option[value="' +  data.dish +'"]').prop("selected", true);
+            $.each(split_meal, function(key, value) {
+              $('#edit_dish option[value="' +  value +'"]').prop("selected", true);
+            }); 
+            $.each(split_diet, function(key, value) {
+              $('#edit_diet option[value="' +  value +'"]').prop("selected", true);
+            });
+            $.each(split_cuisine, function(key, value) {
+              $('#edit_cuisine option[value="' +  value +'"]').prop("selected", true);
+            });
             $("#edit_video-form").modal("show");
           }else{
             toastr.error( resp.message );
@@ -455,7 +573,7 @@
         }
       });
     });
-
+    
     // Upload video form validation
     $("#edit-form").validate({
       errorClass: "valError",
@@ -480,6 +598,12 @@
           error.insertAfter( "#edit_div-title" );
         } else if( element.attr("name") == "edit_select_category" ) {
           error.insertAfter( "#edit_div-select_category" );
+        } else if( element.attr("dish") == "edit_dish" ) {
+          error.insertAfter( "#edit_div-select_dish" );
+        }else if( element.attr("meal") == "edit_meal" ) {
+          error.insertAfter( "#edit_div-select_meal" );
+        }else if( element.attr("dish") == "edit_diet" ) {
+          error.insertAfter( "#edit_div-select_diet" );
         } else {
           error.insertAfter( element );
         }
@@ -488,6 +612,9 @@
 
     $(document).on( 'submit', '#edit-form', function(e) {
       e.preventDefault();
+      $('#edit_meal').select2();
+      $('#edit_diet').select2();
+      $('#edit_cuisine').select2();
       var id = $('#edit_id').val();
       if( $(this).valid() ) {
         $.ajax({

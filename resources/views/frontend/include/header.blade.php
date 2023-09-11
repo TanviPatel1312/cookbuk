@@ -6,7 +6,7 @@
           <a href="{{ url('/') }}">
             <!-- <img width="150px" src="{{ asset('uploads/images/logo/logoeye.png') }}" alt="" class="img-fluid site-logo"> -->
             @if( Setting::get('site_logo') != '' )
-              <img src="{{ Setting::get('site_logo') }}" alt="" class="img-fluid site-logo">
+              <img src="{{ changeMainUrl(Setting::get('site_logo')) }}" alt="" class="img-fluid site-logo">
             @else
               <img src="{{ asset('frontend/images/logo.png') }}" alt="" class="img-fluid site-logo">
             @endif

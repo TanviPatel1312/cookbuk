@@ -29,8 +29,8 @@
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
-        <div class="modal-body">
-          <form method="POST" name="frm-cook-session" id="frm-cook-session" action="{{ route('user.group_session.publisher.ingredients') }}" enctype="multipart/form-data">
+        <div class="modal-body p-4 overflow-auto">
+          <form method="POST" name="frm-cook-session" id="frm-cook-session" action="{{ route('user.group_session.publisher.ingredients') }}" enctype="multipart/form-data" class="overflow-hidden md-form">
             <div class="row">
               <div class="col-md-6">
                 <div class="form-check mb-3">

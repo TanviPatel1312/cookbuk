@@ -372,24 +372,30 @@ class ProfileController extends Controller {
 
     public function userVideos($user_id)
     {
-		//dd(phpinfo());
+		// dd(phpinfo());
         $user_id = Crypt::decrypt($user_id);
 
         $header_categories = $this->getHeaderCategories();
 
         $user=User::find($user_id);
         $user_videos = UserVideo::where( "user_id", $user->id )->orderby('created_at','DECS')->get()->toArray();
-
+        $diet = Diet::all()->toArray();
+        $dish = Dish::all()->toArray();
+        $meal = Meal::all()->toArray();
+        $cuisine = Cuisine::all()->toArray();
+        
         return view('frontend.user.account.user_video')
             ->with('user', $user)
             ->with('user_id',$user_id)
             ->with('user_videos', $user_videos)
-            ->with('header_categories', $header_categories);
+            ->with('header_categories', $header_categories)
+            ->with(['diet' => $diet, 'dish'=> $dish,'meal'=>$meal,'cuisine'=>$cuisine]);
     }
 
     public function userAddVideos( )
     {
         $occupations = Occupation::all()->toArray();
+     
         return response()->json([
             'error' => false,
             'category' => $occupations,
@@ -613,21 +619,21 @@ class ProfileController extends Controller {
 
     // Add videos in user profile
     public function addVideo(Request $request)
-    {
-        
-//dd($request->all());
-
+    {   
         DB::beginTransaction();
-
         $model = new UserVideo();
         $model->user_id = $request->user_id;
         $model->title = $request->title;
         $model->category_id = $request->select_category;
-        //$model->video_path = $request->video;
+        $model->dish = $request->dish;
+        $model->meal = implode(',',$request->meal);
+        $model->diet = implode(',',$request->diet);
+        $model->cuisine = implode(',',$request->cuisine);
+        // $model->video_path = $request->video;
         $video = $request->file('video');
+        // dd($video);
         // Upload Video
-       
-        if( $request->hasFile('video') ) {
+        if($request->file('video') ) {
             $portfolio_path = Helper::videoUpload( $video, $this->video_base_path );
             $model->video_path = $portfolio_path;
         }
@@ -644,7 +650,6 @@ class ProfileController extends Controller {
                 'message' => "Something went wrong, Please try again!"
             ]);
         }
-
 
     }
 
@@ -1054,6 +1059,10 @@ class ProfileController extends Controller {
 
         $model->title = $request->edit_title;
         $model->category_id = $request->edit_select_category;
+        $model->dish = $request->edit_dish;
+        $model->meal = implode(',',$request->edit_meal);
+        $model->diet = implode(',',$request->edit_diet);
+        $model->cuisine = implode(',',$request->edit_cuisine);
         //$model->timezone = $request->select_timezone;
         if( $request->hasFile('edit_video') ) {
             // delete old video if exists

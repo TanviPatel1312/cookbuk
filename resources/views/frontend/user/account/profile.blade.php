@@ -132,8 +132,8 @@
                     @if( count( $user_portfolio ) )
                       <div id="animated-thumbnials">
                         @foreach( $user_portfolio as $key => $value )
-                          <a href="{{ $value['portfolio_path'] }}">
-                            <img class="img-responsive" style="height: 100px;" src="{{ $value['portfolio_path'] }}" />
+                          <a href="{{ changeMainUrl($value['portfolio_path']) }}">
+                            <img class="img-responsive" style="height: 100px;" src="{{ changeMainUrl($value['portfolio_path']) }}" />
                           </a>
                         @endforeach
                       </div>

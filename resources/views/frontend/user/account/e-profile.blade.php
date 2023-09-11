@@ -103,7 +103,7 @@
                       @foreach( $portfolio as $key => $value )
                         <div class="img-wraps">
                           <a href="javascript:void(0)" id="{{ $value['id'] }}" class="closes delete-portfolio" title="Delete">×</a>
-                          <img style="height: 100px;" class="img-responsive" src="{{ $value['portfolio_path'] }}">
+                          <img style="height: 100px;" class="img-responsive" src="{{ changeMainUrl($value['portfolio_path']) }}">
                         </div>
                       @endforeach
                     @endif

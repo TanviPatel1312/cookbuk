@@ -29,8 +29,8 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body">
-        <form method="POST" name="session-form" id="session-form">
+      <div class="modal-body p-4 overflow-auto">
+        <form method="POST" name="session-form" id="session-form" class="overflow-hidden md-form">
 
           <input type="hidden" name="channel_id" value="0">
           <input type="hidden" name="publisher_id" value="{{ Auth::user()->id }}">

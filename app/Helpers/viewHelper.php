@@ -1833,3 +1833,17 @@ function getUserCountryFlag($id)
     $flag = Country::select('flag','name')->where('id', $id)->first();
     return $flag['flag'];
 }
+
+function changeMainUrl($url) {
+    return str_replace([
+        'http://cookswithme.com', 
+        'https://cookswithme.com', 
+        'http://3.88.229.155', 
+        'https://3.88.229.155'
+    ], [
+        'https://cookbuk.com',
+        'https://cookbuk.com',
+        'https://cookbuk.com',
+        'https://cookbuk.com',
+    ], $url);
+}
