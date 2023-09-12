@@ -145,7 +145,7 @@
                                             </div>
                                         @else
                                             <div class="alert alert-danger mt-20" style="width: 100%;">
-                                                <strong>No Photos Exists!</strong>
+                                                <strong>No Photos Exist!</strong>
                                             </div>
                                         @endif
                                     </div>

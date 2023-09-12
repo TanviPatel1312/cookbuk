@@ -128,7 +128,14 @@
               <div class="row">
                 <div class="col-md-12">
                   <div class="profile-box">
-                    <p>Photos</p>
+                    <div class="row m-0 p-0">
+                      <div class="col-6">
+                        <h3 class="video-title mt-3">Photos</h3>
+                      </div>
+                      <div class="col-6">
+                        <a href="{{ route('user.userPortfolio') }}" class="btn btn-default message-btn"><img src="{{ asset('frontend/images/cog-white.png') }}" alt="" class="img-fluid email-icon ">Manage Portfolio</a>
+                      </div>
+                    </div>
                     @if( count( $user_portfolio ) )
                       <div id="animated-thumbnials">
                         @foreach( $user_portfolio as $key => $value )
@@ -139,14 +146,22 @@
                       </div>
                     @else
                       <div class="alert alert-danger mt-20" style="width: 100%;">
-                        <strong>No Photos Exists!</strong>
+                        <strong>No Photos Exist!</strong>
                       </div>
                     @endif
                   </div>
                 </div>
                 <div class="col-md-12">
+                  <div class="profile-box">
                   <!-- AREA OF EXPERTISE - START -->
-                  <h3 class="small-title mt-3">Hashtags</h3>
+                  <div class="row m-0 p-0">
+                    <div class="col-6">
+                      <h3 class="video-title mt-3">Hashtags</h3>
+                    </div>
+                    <div class="col-6">
+                      <a href="#" data-toggle="modal" data-target="#hashtagModal" class="btn btn-default message-btn"><img src="{{ asset('frontend/images/cog-white.png') }}" alt="" class="img-fluid email-icon ">Add Hashtags</a>
+                    </div>
+                  </div>
                   <div class="arias-of-expertise">
                     <ul>
                       @if( count( $area_of_expertise ) > 0 )
@@ -157,13 +172,40 @@
                         @endforeach
                       @else
                         <div class="alert alert-danger mt-20" style="width: 100%;">
-                          <strong>No Hashtags Exists!</strong>
+                          <strong>No Hashtags Exist!</strong>
                         </div>
                       @endif
                     </ul>
                   </div>
                   <!-- AREA OF EXPERTISE - END -->
+                  </div>
                 </div>
+                <div class="modal fade" id="hashtagModal" role="dialog" aria-labelledby="hashtagModalLabel">
+                  <div class="modal-dialog" role="document">
+                      <div class="modal-content">
+                          <div class="modal-header">
+                              <h5 class="modal-title">Add Hastags</h5>
+                              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">×</span>
+                              </button>
+                            </div>
+                          <div class="modal-body p-4" >
+                              <form name="hashtag-form" id="hashtag-form" method="POST" enctype="multipart/form-data">
+                              <div class="row">
+                                  <div class="col-md-12">
+                                    <label class="form-label">Add hashtag</label>
+                                    <input type="text" data-role="tagsinput" name="area_of_expertise" id="area_of_expertise" class="form-control border-5" placeholder="Type and press comma" required>                                  
+                                  </div>
+                              </div>
+                              <div class="mt-5 mb-4">
+                                  <button type="submit" class="btn btn-default big-btn min-wid-btn mr-3">Submit</button>
+                                  <button type="reset" class="btn btn-default big-btn black-btn min-wid-btn">RESET</button>
+                                </div>
+                              </form>
+                          </div>
+                      </div>
+                  </div>
+              </div>
               </div>
               <div class="row">
                 <div class="col-md-12">
@@ -182,7 +224,7 @@
                         @foreach( $user_video as $key => $value )
                           <a class="video-block" style="position: relative;" onclick="viewModel({{$value['id']}},'{{$value['video_path']}}');">
                             <div class="video-block-main" style="width: auto">
-                              <video height="150" autoplay muted playsinline><source src="{{ $value['video_path'] }}"></video>
+                              <video height="150" width="200px" autoplay muted playsinline><source src="{{ $value['video_path'] }}"></video>
                               <div class="video-detail" style="position: absolute">
                                 <h6>{{ ucWords( $value['title'] ) }}</h6>
                                 <h6 class="vid-category-name">{{ucWords( getOccupation($value['category_id']) )}}</h6>
@@ -206,7 +248,7 @@
                       </div>
                     @else
                       <div class="alert alert-danger mt-20" style="width: 100%;">
-                        <strong>No Videos Exists!</strong>
+                        <strong>No Videos Exist!</strong>
                       </div>
                     @endif
                   </div>
@@ -241,7 +283,7 @@
                       </div>
                     @else
                       <div class="alert alert-danger mt-20" style="width: 100%;">
-                        <strong>No Recipes Exists!</strong>
+                        <strong>No Recipes Exist!</strong>
                       </div>
                     @endif
                   </div>
@@ -314,7 +356,44 @@
                   }
                 });
       });
-
+      $("#hashtag-form").validate({
+        errorClass: "valError",
+        rules: {
+          area_of_expertise: {
+            required: true
+          }
+        },
+        messages: {
+          area_of_expertise: {
+            required: "Hashtag is required!"
+          }
+        },
+    
+      });
+      $(document).on( 'submit', '#hashtag-form', function(e) {
+        e.preventDefault();
+        // if( $(this).valid() )
+        // {
+          $.ajax({
+            type: "POST",
+            url: "{{ route('user.addHashtag') }}",
+            data: new FormData(this),
+            dataType: "JSON",
+            cache: false,
+            contentType: false,
+            processData: false,
+            success: function( resp )
+            {
+              console.log( resp );
+              if( resp.error == false ) {
+                toastr.success( resp.message );
+                window.location.reload();
+              } else {
+                toastr.error( resp.message );
+              }
+            }
+          });
     });
+  });
   </script>
 @endsection

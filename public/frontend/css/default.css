@@ -685,3 +685,16 @@ div.dataTables_length label, div.dataTables_filter label, div.dataTables_info {c
 .select2-container{
     width: 100%!important;
 }
+
+#portfolioModal .modal-body{
+    height: auto;
+  }
+  #portfolioModal .modal-dialog{
+    width: 800px;
+  }#hashtagModal .modal-body{
+    height: auto;
+  }
+  #hashtagModal .modal-dialog{
+    width: 800px;
+  }
+  

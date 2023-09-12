@@ -183,7 +183,7 @@
                         </div>
                       @else
                         <div class="alert alert-danger mt-20" style="width: 100%;">
-                          <strong>No Videos Exists!</strong>
+                          <strong>No Videos Exist!</strong>
                         </div>
                       @endif
                     </ul>
@@ -211,7 +211,7 @@
                         </div>
                       @else
                         <div class="alert alert-danger mt-20" style="width: 100%;">
-                          <strong>No Recipes Exists!</strong>
+                          <strong>No Recipes Exist!</strong>
                         </div>
                       @endif
                     </ul>

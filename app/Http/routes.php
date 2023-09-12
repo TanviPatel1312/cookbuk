@@ -429,6 +429,13 @@ Route::group(['as' => 'user.'], function() {
     Route::get('user/edit-recipe/{id}', 'ProfileController@editRecipe')->name('editRecipe');
     Route::post('user/recipeUpdate/{id}', 'ProfileController@updateRecipe')->name('userUpdateRecipe');
     Route::delete('profile/recipe/delete/{id}', 'ProfileController@deleteRecipe')->name('recipeDelete');
+
+    //photos
+    Route::get('user_portfolio', 'ProfileController@userPortfolio')->name('userPortfolio');
+    Route::get('user/view-portfolio/{id}', 'ProfileController@viewPortfolio')->name('viewPortfolio');
+    Route::post('user/add-portfolio', 'ProfileController@addPortfolio')->name('addPortfolio');
+    Route::post('user/add-hashtag', 'ProfileController@addHashtag')->name('addHashtag');
+
     // Delete Account
     Route::get('/delete/account', 'UserController@delete_account')->name('delete.account');
     Route::post('/delete/account', 'UserController@delete_account_process')->name('delete.account.process');

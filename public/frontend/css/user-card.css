@@ -76,6 +76,12 @@
     .calendar-sesson {margin-top: 5px;}
     .fc-toolbar {margin-bottom: 0 !important;}
     .mt-10 {margin-top: 10px;margin-bottom: 7px !important;}
+    .message-btn {
+        padding: 8px 10px;
+        font-size: 10px;
+        right: 10px;
+        width: 120px;
+    }
 }
 @media (max-width: 575px) {
     .user-card-box .top-info {text-align: left;}

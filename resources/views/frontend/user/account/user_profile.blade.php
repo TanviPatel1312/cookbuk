@@ -144,7 +144,7 @@
               <div class="row">
                 <div class="col-md-12">
                   <div class="profile-box">
-                    <p>Photos</p>
+                    <h3 class="video-title mt-3">Photos</h3>
                     @if( count( $user_portfolio ) )
                       <div id="animated-thumbnials">
                         @foreach( $user_portfolio as $key => $value )
@@ -155,7 +155,7 @@
                       </div>
                     @else
                       <div class="alert alert-danger mt-20" style="width: 100%;">
-                        <strong>No Photos Exists!</strong>
+                        <strong>No Photos Exist!</strong>
                       </div>
                     @endif
                   </div>
@@ -174,7 +174,7 @@
                         @endforeach
                       @else
                         <div class="alert alert-danger mt-20" style="width: 100%;">
-                          <strong>No Area of Expertise Exists!</strong>
+                          <strong>No Area of Expertise Exist!</strong>
                         </div>
                       @endif
                     </ul>
@@ -219,7 +219,7 @@
                       </div>
                     @else
                       <div class="alert alert-danger mt-20" style="width: 100%;">
-                        <strong>No Videos Exists!</strong>
+                        <strong>No Videos Exist!</strong>
                       </div>
                     @endif
                   </div>

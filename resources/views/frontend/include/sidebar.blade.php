@@ -4,6 +4,7 @@
       <li><a href="{{route('user.dashboard')}}"><span class="sidebar-icon sidebar-icon-1"></span></a></li>
       <li><a href="{{ route('user.group_session.publisher.list') }}"><span class="sidebar-icon sidebar-icon-2"></span></a></li>
       <!-- <li><a href="javascript:void(0)" data-toggle="modal" data-target="#SidebarClockModal"><span class="sidebar-icon sidebar-icon-2"></span></a></li> -->
+index
       <li class="video-mrg">
         @if( Auth::check() )
           <a href="javascript:void(0)" class="golive">

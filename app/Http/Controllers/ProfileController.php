@@ -420,6 +420,17 @@ class ProfileController extends Controller {
             ->with('header_categories', $header_categories);
     }
 
+    public function userPortfolio()
+    {
+        $id=Auth::id();
+        $user_id = Crypt::encrypt($id);
+        $user=User::find($id);
+        $user_portfolio = UserPortfolio::where( "user_id", $user->id )->get()->toArray();
+
+        return view('frontend.user.account.user_portfolio')
+            ->with('user', $user)
+            ->with('user_portfolio',$user_portfolio);
+    }
     /*public function userAddRecipes( )
     {
         $occupations = Occupation::all()->toArray();
@@ -440,6 +451,85 @@ class ProfileController extends Controller {
         return view('frontend.user.account.add_recipe')->with( ['diet' => $diet, 'dish'=> $dish,'meal'=>$meal,'cuisine'=>$cuisine]);
     }
 
+    public function addPortfolio(Request $request)
+    {
+        try {
+            DB::beginTransaction();
+            $user = User::find( Auth::id() );
+
+            if($user) {
+                $files = $request->file('portfolio');
+                // Upload picture
+                if( $files[0] != "" ) {
+                    $p_count = 0;
+                    foreach( $files as $file ) {
+                        // Set portfolio base path
+                        $portfolio_path = Helper::normal_upload_picture( $file, $this->pfolio_base_path );
+                        $portfolio = new UserPortfolio();
+                        $portfolio->user_id = Auth::id();
+                        $portfolio->portfolio_path = $portfolio_path;
+                        $portfolio->save();
+                    }
+                }
+                $user->save();
+                DB::commit();
+
+                $response_array = [ 'error' => false , 'message' => tr('portfolio_added') ];
+                return response()->json($response_array);
+
+            } else {
+                return response()->json([
+                    'error' => true,
+                    'message' => tr('user_record_not_found')
+                ], 200);
+            }
+        } catch( \Exception $e ) {
+            DB::rollBack();
+
+            $timestamp = Carbon::now()->timestamp;
+            \Log::emergency("Error Code: ".$timestamp. " File:" . $e->getFile() . " Line:" . $e->getLine() . " Message:" . $e->getMessage());
+
+            return response()->json([
+                'error'   => true,
+                'message' => 'Something went wrong, Error Code:'.$timestamp,
+            ]);
+        }
+    }
+    public function addHashtag(Request $request)
+    {
+        try {
+
+            DB::beginTransaction();
+            $user = User::find( Auth::id() );
+
+            if( $user ) {
+                if( $request->area_of_expertise != '' ) {
+                    $user->area_of_expertise = $request->area_of_expertise;
+                }
+                $user->save();
+                DB::commit();
+
+                $response_array = [ 'error' => false , 'message' => tr('profile_updated') ];
+                return response()->json($response_array);
+
+            } else {
+                return response()->json([
+                    'error' => true,
+                    'message' => tr('user_record_not_found')
+                ], 200);
+            }
+        } catch( \Exception $e ) {
+            DB::rollBack();
+
+            $timestamp = Carbon::now()->timestamp;
+            \Log::emergency("Error Code: ".$timestamp. " File:" . $e->getFile() . " Line:" . $e->getLine() . " Message:" . $e->getMessage());
+
+            return response()->json([
+                'error'   => true,
+                'message' => 'Something went wrong, Error Code:'.$timestamp,
+            ]);
+        }
+    }
     public function addRecipe(Request $request)
     {
         DB::beginTransaction();
@@ -528,6 +618,15 @@ class ProfileController extends Controller {
         $recipe = UserRecipe::where('id',$rid)->get()->toArray();
         return view('frontend.user.account.view_recipe')
             ->with('recipe', $recipe)->with('encrypt_id',$id);
+    }
+
+    public function viewPortfolio($id)
+    {
+        $pid=Crypt::decrypt($id);
+
+        $portfolio = UserPortfolio::where("id", $pid )->get()->toArray();
+        return view('frontend.user.account.view_portfolio')
+            ->with('portfolio', $portfolio)->with('encrypt_id',$id);
     }
     public function updateRecipe(Request $request){
         DB::beginTransaction();

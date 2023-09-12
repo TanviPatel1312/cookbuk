@@ -135,7 +135,7 @@
                 </div>
               </div>
 
-              <label class="form-label">Equipments <span class="valError">*</span></label>
+              <label class="form-label">Equipment <span class="valError">*</span></label>
               <div class="input-group mb-3">
                                 <textarea class="form-control input-border  ckeditor" rows="1" id="equipment"
                                           name="equipment"
