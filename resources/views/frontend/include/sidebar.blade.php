@@ -4,11 +4,20 @@
       <li><a href="{{route('user.dashboard')}}"><span class="sidebar-icon sidebar-icon-1"></span></a></li>
       <li><a href="{{ route('user.group_session.publisher.list') }}"><span class="sidebar-icon sidebar-icon-2"></span></a></li>
       <!-- <li><a href="javascript:void(0)" data-toggle="modal" data-target="#SidebarClockModal"><span class="sidebar-icon sidebar-icon-2"></span></a></li> -->
-index
       <li class="video-mrg">
         @if( Auth::check() )
           <a href="javascript:void(0)" class="golive">
-            <span class="video-icon"><span class="sidebar-icon sidebar-icon-3"></span></span>
+            <div class="dropdown action-dropdown">
+              <a class="btn btn-light" href="#" role="button" data-toggle="dropdown" aria-expanded="false">
+                <span class="video-icon"><span class="sidebar-icon sidebar-icon-3"></span></span>
+              </a>
+              <?php   $encrypt_id= Crypt::encrypt( Auth::user()->id);?>
+              <div class="dropdown-menu">
+                <a class="dropdown-item" href="#" data-toggle="modal" data-target="#GOLiveModal">Create Live Cooking Event</a>
+                <a class="dropdown-item" href="{{ route('user.userVideos',['id'=>$encrypt_id]) }}">Add Video</a>
+                <a class="dropdown-item" href="{{route('user.userAddRecipes')}}" id="">Add Recipe</a>
+              </div>
+            </div>
           </a>
         @else
           <a href="{{ route( 'user.login.form' )}}">
@@ -20,6 +29,8 @@ index
       <li><a href="<?php if(Auth::check()){ ?>{{url('/settings')}}<?php }else{?>{{route('user.login.form')}}<?php }?>"><!-- <i class="fa fa-user"></i> --><span class="sidebar-icon sidebar-icon-5"></span></a></li>
     </ul>
   </div>
+
+  {{-- @include('frontend.user.account.user_video',userVideos('85')); --}}
   <!-- Go live modal -->
   <div class="modal fade" id="GOLiveModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-width">
@@ -184,3 +195,12 @@ index
   </div>
   <!-- / Go live modal -->
 @endif
+@section('page-script')
+  <script type="text/javascript">
+        $(document).ready( function() {
+          $(document).on( 'click', '.addVideo', function(e) {
+            e.preventDefault();
+            $("#add_video-form").modal("show");
+          });
+        });
+  </script>

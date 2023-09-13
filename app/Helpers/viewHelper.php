@@ -46,12 +46,16 @@ use App\PayPerView;
 use App\VideoAd;
 
 use App\Category;
-
+use App\Cuisine;
+use App\Diet;
+use App\Dish;
+use App\Meal;
 use App\VideoTapeTag;
 
 use App\UserSubscription;
 
 use App\UserSubscriptionPayment;
+use App\UserVideo;
 use Illuminate\Support\Facades\Auth;
 
 function tr($key , $otherkey = "") {

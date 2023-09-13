@@ -141,10 +141,10 @@
     };
 
     // Open go live popup modal with data from table
-    $(document).on( 'click', '.golive', function(e) {
-      e.preventDefault();
-      $("#GOLiveModal").modal("show");
-    });
+    // $(document).on( 'click', '#addvideo', function(e) {
+    //   e.preventDefault();
+    //   $("#add_video-form").modal("show");
+    // });
 
     /*for fix footer jquery*/
     if( $(document).height() > $(window).height() ) {
