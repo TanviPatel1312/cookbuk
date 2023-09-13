@@ -236,7 +236,7 @@
                                 </div>
                             </div>
                             {{-- <p>{{$val['users'][$key]['name']}}</p> --}}
-                            <div class="grid--content">
+                            <div class="grid--content mb-4">
                                 <div class="column--wrapper">
                                     <?php $i = 0; ?>
                                     @foreach ($val['data'] as $key => $value)

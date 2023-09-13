@@ -659,7 +659,8 @@ div.dataTables_length label, div.dataTables_filter label, div.dataTables_info {c
     position: relative;
     padding: 0;
     width: 100%; /* Set the desired width here */
-    height: 800px;
+    height: auto;
+    /* height: 800px; */
     background-color: white;
 
 }

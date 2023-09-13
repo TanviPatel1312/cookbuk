@@ -195,12 +195,3 @@
   </div>
   <!-- / Go live modal -->
 @endif
-@section('page-script')
-  <script type="text/javascript">
-        $(document).ready( function() {
-          $(document).on( 'click', '.addVideo', function(e) {
-            e.preventDefault();
-            $("#add_video-form").modal("show");
-          });
-        });
-  </script>

@@ -12,7 +12,7 @@
       color:#fff !important;
       padding:10px;
     }
-    .icons li {
+    .icons li{
       background: none repeat scroll 0 0 #fff;
       height: 5px;
       width: 5px;
@@ -55,10 +55,10 @@
       top: 0px;
       right: 0px;
     }
-    .div-video {
-      position: relative;
-      z-index: 1;
-    }
+      .div-video {
+        position: relative;
+        z-index: 1;
+      }
     .div-video .fa-play {
       position: absolute;
       color: #fff;
@@ -73,7 +73,7 @@
     }
     .dropdown2 a:hover {background-color: #f1f1f1}
     .show {display:block;}
-    .action-dropdown {
+    .actiondd {
       position: absolute;
       top:0px;
       right: 0px;
@@ -113,9 +113,9 @@
                     </video>
                   </a>
 
-                  <div class="dropdown action-dropdown">
+                  <div class="dropdown action-dropdown actiondd">
                     <a class="btn btn-light" href="#" role="button" data-toggle="dropdown" aria-expanded="false">
-                      <i class="fa fa-ellipsis-v"></i>
+                      <i class="fa fa-ellipsis-v test"></i>
                     </a>
                   
                     <div class="dropdown-menu">

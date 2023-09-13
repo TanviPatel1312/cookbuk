@@ -121,14 +121,14 @@
   <script src="{{ asset('frontend/js/fullcalendar.min.js') }}"></script>
   <script src="{{ asset('common/plugins/timepicki/js/timepicki.js') }}"></script>
   <script>
-    $(document).ready(function () {
-        $('.thumbnail a').click(function () {
+    jQuery(document).ready(function () {
+      jQuery('.thumbnail a').click(function () {
             var imgSrc = $(this).find('img').attr('src');
-            $('#modalImage').attr('src', imgSrc);
+            jQuery('#modalImage').attr('src', imgSrc);
         });
-        $(document).on( 'submit', '#portfolio-form', function(e) {
+        jQuery(document).on( 'submit', '#portfolio-form', function(e) {
         e.preventDefault();
-          $.ajax({
+        jQuery.ajax({
             type: "POST",
             url: "{{ route('user.addPortfolio') }}",
             data: new FormData(this),
