@@ -13,7 +13,7 @@
             margin: 10px;
             border-radius: 10px;
         }
-
+        
 
     </style>
 @endpush
@@ -204,13 +204,7 @@
                         <video controls id="videoPlayer">
                             <source src="" id="videoSource">
                         </video>
-                        <div class="overlay-content"
-                            style="
-            position: absolute;
-            bottom: 32px;
-            left: 595px;
-            z-index: 5;
-            padding: 129px;">
+                        <div class="overlay-content videocontent">
                             <h5 class="modal-title1" id="videoModalLabel">Video Title</h5>
                         </div>
                     </div>
