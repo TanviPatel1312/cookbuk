@@ -15,7 +15,7 @@
             <h2 class="box-title">Portfolio Gallery</h2>
           </div>
           <div class="col-6">
-            <a href="#" data-toggle="modal" data-target="#portfolioModal"" class="btn btn-default message-btn"><img src="{{ asset('frontend/images/plus-icon.png') }}" alt="" class="img-fluid email-icon ">Add Photos</a>
+            <a href="#" data-toggle="modal" data-target="#portfolioModal" class="btn btn-default message-btn"><img src="{{ asset('frontend/images/plus-icon.png') }}" alt="" class="img-fluid email-icon ">Add Photos</a>
           </div>
         </div>
         <div class="row align-items-center">
