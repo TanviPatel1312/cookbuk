@@ -697,4 +697,7 @@ div.dataTables_length label, div.dataTables_filter label, div.dataTables_info {c
   #hashtagModal .modal-dialog{
     width: 800px;
   }
+  #add_video-form .modal-dialog{
+    width: 1000px;
+  }
   

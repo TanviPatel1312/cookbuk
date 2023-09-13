@@ -3,7 +3,7 @@
   <style type="text/css">
     .img-responsive {
         width: -webkit-fill-available;
-        height: auto;
+        height: 280px;
     }
   </style>
   <div id="main-content">

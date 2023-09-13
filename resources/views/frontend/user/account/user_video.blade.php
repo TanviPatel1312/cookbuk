@@ -173,7 +173,7 @@
               <div class="profile-box pt-0">
                 <p>Title of Video</p>
                 <ul class="user-data">
-                  <input type="text" name="title" id="title" class="form-control border-0" >
+                  <input type="text" name="title" id="title" class="form-control border-0" required>
                 </ul>
                 <div id="div-title"></div>
               </div>
@@ -183,57 +183,63 @@
                   <?php
                   $occupations = DB::table('occupations')->where('status',1)->get();
                   ?>
-                  <select name="select_category" id="select_category" class="form-control custom-select border-0" autocomplete="off" >
+                  <select name="select_category" id="select_category" class="form-control custom-select border-0" autocomplete="off" required>
                     <option>Select Category</option>
                     @foreach($occupations as $occupation)
                       <option value="{{ $occupation->id }}">{{ $occupation->name}}</option>
                     @endforeach
                   </select>
                 </ul>
-                <div id="div-select_category"></div>
               </div>
+              <div class="profile-box pt-2">
                 <label class="form-label">Meal<span class="valError">*</span></label>
                 <div class="input-group mb-3">
-                  <select name="meal[]" id="meal" class="form-control custom-select border-0" autocomplete="off" multiple>
+                  <select name="meal[]" id="meal" class="form-control custom-select border-0" autocomplete="off" multiple required>
                     <option disabled selected>Select Meal</option>
                     @foreach( $meal as $key => $value )
                       <option value="{{ $value['id'] }}">{{ ucfirst( $value['meal_name'] ) }}</option>
                     @endforeach
                   </select>
                 </div>
+              </div>
+              <div class="profile-box pt-2">
                 <label class="form-label">Dish<span class="valError">*</span></label>
                 <div class="input-group mb-3"> 
-                  <select name="dish" id="dish" class="form-control custom-select input-border" autocomplete="off">
+                  <select name="dish" id="dish" class="form-control custom-select input-border" autocomplete="off" required>
                     <option selected disabled>Select Dish</option>
                     @foreach( $dish as $key => $value )
                       <option value="{{ $value['id'] }}">{{ ucfirst( $value['dish_name'] ) }}</option>
                     @endforeach
                   </select>
                 </div>
+              </div>
+              <div class="profile-box pt-2">
                 <label class="form-label">Diet <span class="valError">*</span></label>
                 <div class="input-group mb-3">
-                  <select name="diet[]" id="diet" class="form-control custom-select input-border" autocomplete="off" multiple>
+                  <select name="diet[]" id="diet" class="form-control custom-select input-border" autocomplete="off" multiple required>
                     <option selected disabled>Select Diet</option>
                     @foreach( $diet as $key => $value )
                       <option value="{{ $value['id'] }}">{{ ucfirst( $value['diet_name'] ) }}</option>
                     @endforeach
                   </select>
                 </div>
+              </div>
+              <div class="profile-box pt-2">
                 <label class="form-label">Cuisine <span class="valError">*</span></label>
                 <div class="input-group mb-3">
-                  <select name="cuisine[]" id="cuisine" class="form-control custom-select input-border" autocomplete="off" multiple>
-                    <option selected disabled>Select Diet</option>
+                  <select name="cuisine[]" id="cuisine" class="form-control custom-select input-border" autocomplete="off" multiple required>
+                    <option selected disabled>Select Cuisine</option>
                     @foreach( $cuisine as $key => $value )
                       <option value="{{ $value['id'] }}">{{ ucfirst( $value['cuisine_name'] ) }}</option>
                     @endforeach
                   </select>
                 </div>
-              <div class="profile-box">
+              </div>
+              <div class="profile-box pt-2">
                 <p>Select Video <span>(Maximum size: 250MB)</span></p>
                 <ul class="user-data">
                   <input type="file" name="video" id="video" class="form-control border-0" >
                 </ul>
-                <div id="div-video"></div>
               </div>
               <div id="videoSourceWrapper" style="display: none">
                 <video style="width: 100%;height: 300px;" controls>
@@ -407,6 +413,8 @@
       $('#meal').select2();
       $('#diet').select2();
       $('#cuisine').select2();
+      // $('#dish').select2();
+      // $('#select_category').select2();
       var id = $(this).attr("id");
 
       $.ajax({
@@ -434,6 +442,14 @@
         },
         select_category: {
           required: true
+        },meal: {
+          required: true
+        },dish: {
+          required: true
+        },diet: {
+          required: true
+        },cuisine: {
+          required: true
         },
         video: {
           required: true,
@@ -445,6 +461,14 @@
         },
         select_category: {
           required: "Category is required!"
+        },meal: {
+          required: "Meal is required!"
+        },dish: {
+          required: ""
+        },diet: {
+          required: "Diet is required!"
+        },cuisine: {
+          required: "Cuisine is required!"
         },
         video: {
           required: "Video is required!"
@@ -453,9 +477,9 @@
       errorPlacement: function( error, element ) {
         if( element.attr("name") == "title" ) {
           error.insertAfter( "#div-title" );
-        } else if( element.attr("name") == "select_category" ) {
+        }if( element.attr("name") == "select_category" ) {
           error.insertAfter( "#div-select_category" );
-        } else if( element.attr("name") == "video" ) {
+        }if( element.attr("name") == "video" ) {
           error.insertAfter( "#div-video" );
         } else {
           error.insertAfter( element );
