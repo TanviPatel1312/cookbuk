@@ -52,55 +52,7 @@
                 </div>
             </div> --}}
             
-            <div class="modal fade" id="portfolioModal" tabindex="-1" role="dialog" aria-labelledby="portfolioModalLabel">
-                <div class="modal-dialog" role="document">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5 class="modal-title">Add Image</h5>
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                              <span aria-hidden="true">×</span>
-                            </button>
-                          </div>
-                        <div class="modal-body text-center">
-                            <form name="portfolio-form" id="portfolio-form" method="POST" enctype="multipart/form-data">
-                            <div class="row">
-                                <div class="col-md-6 offset-md-3">
-                                  
-                                  <label class="form-label">Add Portfolio</label>
-                                  <div class="custom-file mb-3">
-                                    <input type="file" class="custom-file-input" id="validatedCustomFile" name="portfolio[]" id="file-input" multiple accept="image/*" required>
-                                    <label class="custom-file-label" for="validatedCustomFile">Choose file...</label>
-                                    <div class="invalid-feedback">Example invalid custom file feedback</div>
-                                  </div>
-                                </div>
-                                  {{-- <input class="text-center img-port" type="file" name="portfolio[]" id="file-input" multiple accept="image/*" required> --}}
-                                
-                            </div>
-                            <div class="text-center mt-5 mb-4">
-                                <button type="submit" class="btn btn-default big-btn min-wid-btn mr-3">Submit</button>
-                                <button type="reset" class="btn btn-default big-btn black-btn min-wid-btn">RESET</button>
-                              </div>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Modal -->
-            <div class="modal fade" id="imageModal" tabindex="-1" role="dialog" aria-labelledby="imageModalLabel">
-                <div class="modal-dialog" role="document">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                              <span aria-hidden="true">×</span>
-                            </button>
-                          </div>
-                        <div class="modal-body text-center">
-                            <img id="modalImage" src="" class="img-responsive" />
-                        </div>
-                    </div>
-                </div>
-            </div>
+            
             @endforeach
           @else
             <div class="col-md-12">
@@ -110,6 +62,55 @@
         </div>
       </div>
     </section>
+    <div class="modal fade" id="portfolioModal" tabindex="-1" role="dialog" aria-labelledby="portfolioModalLabel">
+      <div class="modal-dialog" role="document">
+          <div class="modal-content">
+              <div class="modal-header">
+                  <h5 class="modal-title">Add Image</h5>
+                  <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                  </button>
+                </div>
+              <div class="modal-body text-center">
+                  <form name="portfolio-form" id="portfolio-form" method="POST" enctype="multipart/form-data">
+                  <div class="row">
+                      <div class="col-md-6 offset-md-3">
+                        
+                        <label class="form-label">Add Portfolio</label>
+                        <div class="custom-file mb-3">
+                          <input type="file" class="custom-file-input" id="validatedCustomFile" name="portfolio[]" id="file-input" multiple accept="image/*" required>
+                          <label class="custom-file-label" for="validatedCustomFile">Choose file...</label>
+                          <div class="invalid-feedback">Example invalid custom file feedback</div>
+                        </div>
+                      </div>
+                        {{-- <input class="text-center img-port" type="file" name="portfolio[]" id="file-input" multiple accept="image/*" required> --}}
+                      
+                  </div>
+                  <div class="text-center mt-5 mb-4">
+                      <button type="submit" class="btn btn-default big-btn min-wid-btn mr-3">Submit</button>
+                      <button type="reset" class="btn btn-default big-btn black-btn min-wid-btn">RESET</button>
+                    </div>
+                  </form>
+              </div>
+          </div>
+      </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" id="imageModal" tabindex="-1" role="dialog" aria-labelledby="imageModalLabel">
+      <div class="modal-dialog" role="document">
+          <div class="modal-content">
+              <div class="modal-header">
+                  <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                  </button>
+                </div>
+              <div class="modal-body text-center">
+                  <img id="modalImage" src="" class="img-responsive" />
+              </div>
+          </div>
+      </div>
+  </div>
     <!-- / inner page content -->
   </div>
 @endsection
