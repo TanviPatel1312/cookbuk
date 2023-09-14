@@ -104,10 +104,8 @@
                 <div class="div-video">
                   <i class="fa fa-play"></i>
                   <a href="{{ $value['video_path'] }}">
-                    <video loop controls="true" class="vid-height" height="150" autoplay muted playsinline poster="video_thumbnail/thumbanil.jpg" src="video/video.mp4">
-                      <source src="{{ $value['video_path'] }}" type="video/mp4">
-                      <source src="{{ $value['video_path'] }}" type="video/webm">
-                      <source src="{{ $value['video_path'] }}" type="video/mov">
+                    <video class="vid-height" height="150" autoplay muted playsinline>
+                      <source src="{{ $value['video_path'] }}">
                     </video>
                   </a>
 
