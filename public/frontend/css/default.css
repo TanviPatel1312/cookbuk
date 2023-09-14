@@ -3131,10 +3131,11 @@ div.dataTables_info {
 }
 
 @media screen and (max-width: 768px) {
-    /* .grid--content .post-user img {
-        max-width: 20px;
+    .grid--content .post-user img {
+        /* max-width: 20px; */
         max-height: 20px;
-    } */
+        flex: 0 0 auto;
+    }
 
     .grid--content .post-user span {
         font-size: 6px;
@@ -3156,6 +3157,7 @@ div.dataTables_info {
         display: flex;
         /* align-items: center; */
         justify-content: center;
+        flex: 0 0 auto;
     }
 
     /* .overlay-content{
