@@ -1835,7 +1835,7 @@ function getUserName($id)
 function getUserCountryFlag($id)
 {
     $flag = Country::select('flag','name')->where('id', $id)->first();
-    return $flag['flag'];
+    return changeMainUrl($flag['flag']);
 }
 
 function changeMainUrl($url) {
