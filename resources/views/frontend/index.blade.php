@@ -42,7 +42,7 @@
                                                 <img src="{{ asset('placeholder.png') }}" alt=""
                                                     class="img-fluid country-flag-img">
                                             @else
-                                                <img src="{{ $group[0]['flag'] }}" class="img-fluid country-flag-img">
+                                                <img src="{{ changeMainUrl($group[0]['flag']) }}" class="img-fluid country-flag-img">
                                             @endif
                                         </a>
                                         <h2 class="country-name">{{ $group[0]['name'] }}</h2>
@@ -54,7 +54,7 @@
                                                     <img src="{{ asset('placeholder.png') }}" alt=""
                                                         class="img-fluid country-flag-img">
                                                 @else
-                                                    <img src="{{ $group[1]['flag'] }}" class="img-fluid country-flag-img">
+                                                    <img src="{{ changeMainUrl($group[1]['flag']) }}" class="img-fluid country-flag-img">
                                                 @endif
                                             </a>
                                             <h2 class="country-name">{{ $group[1]['name'] }}</h2>
