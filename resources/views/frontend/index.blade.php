@@ -201,7 +201,7 @@
 
                     <div class="modal-body">
                         <!-- Video player goes here -->
-                        <video controls id="videoPlayer">
+                        <video controls id="videoPlayer" autoplay muted playsinline>
                             <source src="" id="videoSource">
                         </video>
                         <div class="overlay-content videocontent">
@@ -240,7 +240,7 @@
                                                 data-target="#videoModal" data-video-url="{{ $value['video_url'] }}"
                                                 data-video-title="{{ $value['video_title'] }}">
                                                 <div class="video-block-main">
-                                                    <video>
+                                                    <video autoplay muted playsinline>
                                                         <source src="{{ $value['video_url'] }}">
                                                     </video>
                                                     <i class="fa fa-play"></i>
