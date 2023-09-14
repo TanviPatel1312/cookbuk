@@ -55,10 +55,6 @@
       top: 0px;
       right: 0px;
     }
-      .div-video {
-        position: relative;
-        z-index: 1;
-      }
     .div-video .fa-play {
       position: absolute;
       color: #fff;
@@ -78,7 +74,7 @@
       top:0px;
       right: 0px;
     }
-    .action-dropdown .dropdown-menu{
+    .action-dropdown .dm{
       min-width: 100px;
       left: inherit!important;
       right: 0px;
@@ -108,8 +104,10 @@
                 <div class="div-video">
                   <i class="fa fa-play"></i>
                   <a href="{{ $value['video_path'] }}">
-                    <video class="vid-height" height="150" autoplay muted playsinline>
-                      <source src="{{ $value['video_path'] }}">
+                    <video loop controls="true" class="vid-height" height="150" autoplay muted playsinline poster="video_thumbnail/thumbanil.jpg" src="video/video.mp4">
+                      <source src="{{ $value['video_path'] }}" type="video/mp4">
+                      <source src="{{ $value['video_path'] }}" type="video/webm">
+                      <source src="{{ $value['video_path'] }}" type="video/mov">
                     </video>
                   </a>
 
@@ -118,7 +116,7 @@
                       <i class="fa fa-ellipsis-v test"></i>
                     </a>
                   
-                    <div class="dropdown-menu">
+                    <div class="dropdown-menu dm">
                       <a class="dropdown-item edit" href="javascript:;" id="{{ $value['id'] }}">Edit</a>
                       <a class="dropdown-item delete-video" href="javascript:;" id="{{ $value['id'] }}">Delete</a>
                     </div>

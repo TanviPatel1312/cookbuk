@@ -1120,7 +1120,7 @@ footer .form-control:focus {
 }
 
 .modal .form-control::placeholder {
-    color: #000;
+    color: #716f6f;
 }
 
 .modal .input-border {
@@ -1912,7 +1912,7 @@ textarea.form-control {
 
 .select2-container--default .select2-search--dropdown .select2-search__field {
     border: 1px solid #aaa !important;
-    background: #000 !important;
+    background: #686767 !important;
     border-radius: 3px !important;
 }
 
@@ -2216,7 +2216,7 @@ textarea.form-control {
 }
 
 .profile-box {
-    border-bottom: 1px solid #404040;
+    border-bottom: 1px solid #acacac;
     padding: 20px 0px 20px;
 }
 
@@ -3229,10 +3229,15 @@ div.dataTables_info {
     width: 800px;
 }
 
-#add_video-form .modal-dialog {
+/* #add_video-form .modal-dialog {
     width: 1000px;
 }
-
+#GOLiveModal .modal-dialog {
+    width: 1000px;
+} */
+.modal-dialog{
+    width: 1000px;
+}
 .videocontent {
     position: absolute;
     bottom: 32px;
