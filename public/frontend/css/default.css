@@ -2997,9 +2997,9 @@ div.dataTables_info {
 
 .grid--content .column--wrapper {
     /* display: column; */
-    -webkit-columns: 2;
-    -moz-columns: 2;
-    columns: 2;
+    -webkit-columns: 5;
+    -moz-columns: 5;
+    columns: 5;
     gap: 25px;
     -webkit-column-break-inside: avoid;
     -moz-column-break-inside: avoid;
@@ -3126,7 +3126,7 @@ div.dataTables_info {
 
 @supports (grid-template-rows: masonry) {
     .grid--content .column--wrapper {
-        display: grid;
+        display: -ms-grid;display: grid;
         grid-template-columns: repeat((4), 1fr);
         grid-template-rows: masonry;
         grid-auto-flow: dense;
