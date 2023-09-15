@@ -614,10 +614,30 @@ class ProfileController extends Controller {
     public function viewRecipe($id)
     {
         $rid=Crypt::decrypt($id);
-
         $recipe = UserRecipe::where('id',$rid)->get()->toArray();
+        $mealArray = explode(',',$recipe[0]['meal']);
+        foreach($mealArray as $m)
+        {
+           $data = Meal::where('id',$m)->first();
+           $mealData[] = $data['meal_name'];
+        }
+        $dietArray = explode(',',$recipe[0]['diet']);
+        foreach($dietArray as $d)
+        {
+           $data = Diet::where('id',$d)->first();
+           $dietData[] = $data['diet_name'];
+        }
+        $cuisineArray = explode(',',$recipe[0]['cuisine']);
+        foreach($cuisineArray as $c)
+        {
+           $data = Cuisine::where('id',$c)->first();
+           $cuisineData[] = $data['cuisine_name'];
+        }
+        $cuisineData= implode(",",$cuisineData);
+        $mealData= implode(",",$mealData);
+        $dietData= implode(",",$dietData);
         return view('frontend.user.account.view_recipe')
-            ->with('recipe', $recipe)->with('encrypt_id',$id);
+            ->with('recipe', $recipe)->with('encrypt_id',$id)->with(['dietData'=>$dietData,'mealData'=>$mealData,'cuisineData'=>$cuisineData]);
     }
 
     public function viewPortfolio($id)

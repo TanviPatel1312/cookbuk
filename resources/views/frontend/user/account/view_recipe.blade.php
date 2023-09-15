@@ -22,11 +22,38 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-md-6">
+                                <div class="col-md-12">
                                     <div class="profile-box">
                                         <p><span class=""><img src="{{ asset('frontend/images/cuisine.png') }}" alt="" class="img-fluid"></span> Cuisine</p>
                                         <ul class="user-data">
-                                            <li>{{getOccupation($recipe[0]['category_id'])}}</li>
+                                            <li>{{$cuisineData}}</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="profile-box">
+                                        <p><span class=""><img src="{{ asset('frontend/images/cuisine.png') }}" alt="" class="img-fluid"></span> Spice Level</p>
+                                        <ul class="user-data">
+                                            <li>{{$recipe[0]['spice_level']}}</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="profile-box">
+                                        <p><span class=""><img src="{{ asset('frontend/images/cuisine.png') }}" alt="" class="img-fluid"></span> Meal</p>
+                                        <ul class="user-data">
+                                            <li>{{$mealData}}</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="profile-box">
+                                        <p><span class=""><img src="{{ asset('frontend/images/cooking-time.png') }}" alt="" class="img-fluid"></span> Diet</p>
+                                        <ul class="user-data">
+                                            <li>{{$dietData}}</li>
                                         </ul>
                                     </div>
                                 </div>

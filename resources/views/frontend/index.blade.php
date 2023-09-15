@@ -201,7 +201,7 @@
 
                     <div class="modal-body">
                         <!-- Video player goes here -->
-                        <video controls id="videoPlayer" autoplay muted playsinline>
+                        <video controls id="videoPlayer">
                             <source src="" id="videoSource">
                         </video>
                         <div class="overlay-content videocontent">
