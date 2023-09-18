@@ -30,7 +30,7 @@
                         <a href="{{url('all-countries')}}" class="see-all-link">SEE ALL</a>
                     </div> --}}
                 </div>
-                <div class="row align-items-center">
+                <div class="row align-items-center mt-3">
                     <div class="col-sm-12 col-md-10 col-12">
                         <div class="owl-carousel owl-theme">
                             @foreach (array_chunk($countries, 2) as $group)

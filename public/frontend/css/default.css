@@ -3242,7 +3242,8 @@ div.dataTables_info {
     width: 1000px;
 } */
 .modal-dialog{
-    width: 1000px;
+    width: 900;
+
 }
 .videocontent {
     position: absolute;
@@ -3251,4 +3252,7 @@ div.dataTables_info {
     z-index: 5;
     padding: 129px;
     width: 100%;
+}
+.modal{
+    padding-right: 15px;
 }
