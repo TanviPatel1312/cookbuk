@@ -136,7 +136,7 @@
 
         <!-- recipe section -->
         @if (count($recipes) > 0)
-            <section class="category-wrapper" id="div-category">
+            <section class="category-wrapper mt-5" id="div-category">
                 <div class="container-fluid custom-width-fluid">
                     <h2 class="section-title">RECIPES<span class="title-gradient"></span></h2>
                     <div class="row align-items-center">
@@ -173,7 +173,7 @@
                                 @endif
                             </div>
                         </div>
-                        <div class="col-sm-12 col-md-2 col-12 banner-ad">
+                        <div class="col-sm-12 col-md-2 col-12 banner-ad mt-3">
                             {{-- <img src="{{ asset('your-ad-here.webp') }}" alt="" class="img-fluid"> --}}
                             {{-- <img src="{{ asset('ad-here.png') }}" alt="" class="img-fluid"> --}}
                             Google Ad Here
@@ -218,7 +218,8 @@
         @if (count($category_videos) > 0)
             @foreach ($category_videos as $ke => $val)
                 @if ($val['data_cnt'] > 0)
-                    <section class="cricketer-wrapper ">
+                    <section class="cricketer-wrapper" style="margin-top: 45px;
+                    ">
                         <div class="container-fluid custom-width-fluid">
                             <div class="row align-items-center">
                                 <div class="col-sm-12 col-md-6 col-6">

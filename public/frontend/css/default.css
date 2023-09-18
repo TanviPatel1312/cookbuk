@@ -3069,7 +3069,7 @@ div.dataTables_info {
     margin: 0 auto;
     box-sizing: border-box;
     padding: 40px;
-    box-shadow: 0 0 30px 10px #00000017;
+    /* box-shadow: 0 0 30px 10px #00000017; */
 }
 
 .user-img {
@@ -3142,11 +3142,11 @@ div.dataTables_info {
     }
 
     .grid--content .post-user span {
-        font-size: 6px;
+        font-size: 13px;
     }
 
     .grid--content .post--title {
-        font-size: 6px;
+        font-size: 13px;
     }
 
     .grid--content .column--wrapper {
