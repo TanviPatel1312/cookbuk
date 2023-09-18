@@ -3068,8 +3068,9 @@ div.dataTables_info {
     /* max-width: 1366px; */
     margin: 0 auto;
     box-sizing: border-box;
-    padding: 40px;
+    /* padding: 40px; */
     /* box-shadow: 0 0 30px 10px #00000017; */
+    margin-top: 20px;
 }
 
 .user-img {
