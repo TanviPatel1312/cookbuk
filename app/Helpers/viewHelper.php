@@ -1843,11 +1843,17 @@ function changeMainUrl($url) {
         'http://cookswithme.com', 
         'https://cookswithme.com', 
         'http://3.88.229.155', 
-        'https://3.88.229.155'
+        'https://3.88.229.155',
+        'https://www.cookswithme.com',
+        'http://localhost:8001',
+        'http://localhost:8000'
     ], [
         'https://cookbuk.com',
         'https://cookbuk.com',
         'https://cookbuk.com',
         'https://cookbuk.com',
+        'https://cookbuk.com',
+        'https://cookbuk.com',
+        'https://cookbuk.com'
     ], $url);
 }
