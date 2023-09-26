@@ -41,16 +41,23 @@ trait CategoriesTrait
     }
     array_multisort($temp, SORT_DESC, $occupations);
 
-    for( $i = 0; $i < 7; $i++ ) {
-      $key = strtoupper( $occupations[$i]['name'] );
+    // for( $i = 0; $i < 7; $i++ ) {
+    //   $key = strtoupper( $occupations[$i]['name'] );
 
-      $id = $occupations[$i]['id']; 
-      $count = $occupations[$i]['users_per_occupation'];
+    //   $id = $occupations[$i]['id']; 
+    //   $count = $occupations[$i]['users_per_occupation'];
 
-      $data[$key]['id'] = $id;
-      $data[$key]['count'] = $count;
-    }
+    //   $data[$key]['id'] = $id;
+    //   $data[$key]['count'] = $count;
+    // }
+for ($i = 0; $i < min(7, count($occupations)); $i++) {
+    $key = strtoupper($occupations[$i]['name']);
+    $id = $occupations[$i]['id'];
+    $count = $occupations[$i]['users_per_occupation'];
 
+    $data[$key]['id'] = $id;
+    $data[$key]['count'] = $count;
+}
     $data['all categories']['id'] = 0;
     $data['all categories']['count'] = $total_users;
 
