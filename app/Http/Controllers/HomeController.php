@@ -232,12 +232,13 @@ class HomeController extends Controller {
             $category_videos[] = array
             (
                 "users" => $video_users,
-                "category_id" => $value['id'],
-                "encrypted_category_id" => Crypt::encrypt($value['id']),
-                "category" => $value['name'],
+                "category_id" => !empty($value) ?  $value['id'] : '',
+                "encrypted_category_id" => !empty($value) ? Crypt::encrypt($value['id']) : '',
+                "category" => !empty($value) ? $value['name'] : '',
                 "data" => $user_videos,
                 "data_cnt" => count( $user_videos )
             );
+            
         }
 
 
