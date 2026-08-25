@@ -18,13 +18,13 @@
             @include('notification.notify')
             <form name="edit_recipe" id="edit_recipe"  method="POST" enctype="multipart/form-data">
               {{--<input type="hidden" name="_method" value="PUT">--}}
-              <input type="hidden" name="edit_id" id="edit_id" value="{{ $recipe[0]['id'] }}">
+              <input type="hidden" name="edit_id" id="edit_id" value="{{ $recipe['id'] }}">
               <div class="row">
                 <div class="col-md-6">
                   <label class="form-label">Title <span class="valError">*</span></label>
                   <div class="input-group mb-3">
                     <input type="text" name="title" id="title" class="form-control input-border"
-                           placeholder="Recipe title" value="{{$recipe[0]['title']}}">
+                           placeholder="Recipe title" value="{{$recipe['title']}}">
                   </div>
                 </div>
                 <div class="col-md-6">
@@ -40,7 +40,7 @@
                       @foreach( $occupations as  $occupation )
                         <option <?php if ($occupation->id == Auth::user()->occupation) {
                           echo "Selected";
-                        } ?> value="{{$occupation->id}}" @if($recipe[0]['category_id']==$occupation->id) selected @endif>{{ $occupation->name or '' }}</option>
+                        } ?> value="{{$occupation->id}}" @if($recipe['category_id']==$occupation->id) selected @endif>{{ $occupation->name or '' }}</option>
                       @endforeach
                     </select>
                   </div>
@@ -51,7 +51,7 @@
                     <select name="meal[]" id="meal" class="form-control custom-select input-border" autocomplete="off" multiple>
                       <option disabled hidden>Select Meal</option>
                       @foreach( $meal as $key => $value )
-                        <option   value="{{ $value['id'] }}" @if(in_array($value['meal_name'],$mealData)) selected @endif>{{ ucfirst( $value['meal_name'] ) }}</option>
+                        <option   value="{{ $value['id'] }}" @if(in_array($value['meal_name'],$mealArray)) selected @endif>{{ ucfirst( $value['meal_name'] ) }}</option>
                       @endforeach
                     </select>
                   </div>
@@ -62,18 +62,18 @@
                     <select name="dish" id="dish" class="form-control custom-select input-border" autocomplete="off">
                       <option selected disabled>Select Dish</option>
                       @foreach( $dish as $key => $value )
-                        <option value="{{ $value['id'] }}" @if($recipe[0]['dish']==$value['id']) selected @endif>{{ ucfirst( $value['dish_name'] ) }}</option>
+                        <option value="{{ $value['id'] }}" @if($recipe['dish']==$value['id']) selected @endif>{{ ucfirst( $value['dish_name'] ) }}</option>
                       @endforeach
                     </select>
                   </div>
                 </div>
                 <div class="col-md-6">
-                  <label class="form-label"> Diet<span class="valError">*</span></label>
+                  <label class="form-label"> Diet</label>
                   <div class="input-group mb-3">
                     <select name="diet[]" id="diet" class="form-control custom-select input-border" autocomplete="off" multiple>
                       <option disabled hidden>Select Diet</option>
                       @foreach( $diet as $key => $value )
-                        <option   value="{{ $value['id'] }}" @if(in_array($value['diet_name'],$dietData)) selected @endif>{{ ucfirst( $value['diet_name'] ) }}</option>
+                        <option   value="{{ $value['id'] }}" @if(in_array($value['diet_name'],$dietArray)) selected @endif>{{ ucfirst( $value['diet_name'] ) }}</option>
                       @endforeach
                     </select>
                   </div>
@@ -84,7 +84,7 @@
                     <select name="cuisine[]" id="cuisine" class="form-control custom-select input-border" autocomplete="off" multiple>
                       <option disabled hidden>Select Cuisine</option>
                       @foreach( $cuisine as $key => $value )
-                        <option   value="{{ $value['id'] }}" @if(in_array($value['cuisine_name'],$cuisineData)) selected @endif>{{ ucfirst( $value['cuisine_name'] ) }}</option>
+                        <option   value="{{ $value['id'] }}" @if(in_array($value['cuisine_name'],$cuisineArray)) selected @endif>{{ ucfirst( $value['cuisine_name'] ) }}</option>
                       @endforeach
                     </select>
                   </div>
@@ -95,10 +95,10 @@
                     <select name="select_spice_level" id="select_spice_level"
                             class="form-control custom-select input-border " autocomplete="off">
                       <option value="" selected disabled>Select Spice Level</option>
-                      <option value="Mild" @if($recipe[0]['spice_level'] == 'Mild') selected @endif>Mild - 🌶</option>
-                      <option value="Medium" @if($recipe[0]['spice_level'] == 'Medium') selected @endif>Medium - 🌶️🌶</option>
-                      <option value="Hot" @if($recipe[0]['spice_level'] == 'Hot') selected @endif>Hot- 🌶️🌶️🌶</option>
-                      <option value="Very Hot" @if($recipe[0]['spice_level'] == 'Very Hot') selected @endif>Very Hot- 🌶️🌶️🌶️🌶</option>
+                      <option value="Mild" @if($recipe['spice_level'] == 'Mild') selected @endif>Mild - 🌶</option>
+                      <option value="Medium" @if($recipe['spice_level'] == 'Medium') selected @endif>Medium - 🌶️🌶</option>
+                      <option value="Hot" @if($recipe['spice_level'] == 'Hot') selected @endif>Hot- 🌶️🌶️🌶</option>
+                      <option value="Very Hot" @if($recipe['spice_level'] == 'Very Hot') selected @endif>Very Hot- 🌶️🌶️🌶️🌶</option>
                     </select>
                   </div>
                 </div>
@@ -107,7 +107,7 @@
                             class="valError">*</span></label>
                   <div class="input-group mb-3">
                     <input type="text" name="prep_time" id="prep_time" class="form-control input-border "
-                           placeholder="Preparation Time (In Minutes)" value="{{$recipe[0]['prep_time']}}">
+                           placeholder="Preparation Time (In Minutes)" value="{{$recipe['prep_time']}}">
                   </div>
                 </div>
 
@@ -116,7 +116,7 @@
                             class="valError">*</span></label>
                   <div class="input-group mb-3">
                     <input type="text" name="cook_time" id="cook_time" class="form-control input-border "
-                           placeholder="Cook Time (In Minutes)" value="{{$recipe[0]['cook_time']}}">
+                           placeholder="Cook Time (In Minutes)" value="{{$recipe['cook_time']}}">
                   </div>
                 </div>
 
@@ -125,23 +125,23 @@
                             class="valError">*</span></label>
                   <div class="input-group mb-3">
                     <input type="text" name="cool_time" id="cool_time" class="form-control input-border "
-                           placeholder="Cooling Time (In Minutes)" value="{{$recipe[0]['cool_time']}}">
+                           placeholder="Cooling Time (In Minutes)" value="{{$recipe['cool_time']}}">
                   </div>
                 </div>
 
-                <div class="col-md-6">
+                {{-- <div class="col-md-6">
                   <label class="form-label">Course<span class="valError">*</span></label>
                   <div class="input-group mb-3">
                     <input type="text" name="course" id="course" class="form-control input-border "
                            placeholder="Course Name" value="{{$recipe[0]['course']}}">
                   </div>
-                </div>
+                </div> --}}
 
                 <div class="col-md-6">
                   <label class="form-label">Servings <span class="valError">*</span></label>
                   <div class="input-group mb-3">
                     <input type="text" name="servings" id="servings" class="form-control input-border "
-                           placeholder="Servings" value="{{$recipe[0]['servings']}}">
+                           placeholder="Servings" value="{{$recipe['servings']}}">
                   </div>
                 </div>
 
@@ -149,7 +149,7 @@
                   <label class="form-label">Calories <span class="valError">*</span></label>
                   <div class="input-group mb-3">
                     <input type="text" name="calories" id="calories" class="form-control input-border "
-                           placeholder="Calories" value="{{$recipe[0]['calories']}}">
+                           placeholder="Calories" value="{{$recipe['calories']}}">
                   </div>
                 </div>
               </div>
@@ -158,34 +158,34 @@
               <div class="input-group mb-3">
                                 <textarea class="form-control input-border ckeditor" rows="1" id="equipment"
                                           name="equipment"
-                                          placeholder="Equipments needed to make this recipe">{!! $recipe[0]['equipment'] !!}</textarea>
+                                          placeholder="Equipments needed to make this recipe">{!! $recipe['equipment'] !!}</textarea>
               </div>
 
               <label class="form-label">Ingredients <span class="valError">*</span></label>
               <div class="input-group mb-3">
                                 <textarea class="form-control input-border ckeditor" rows="1" id="ingredients"
                                           name="ingredients"
-                                          placeholder="Ingredients needed to make this recipe">{!! $recipe[0]['ingredients'] !!}</textarea>
+                                          placeholder="Ingredients needed to make this recipe">{!! $recipe['ingredients'] !!}</textarea>
               </div>
               <label class="form-label">Instructions <span class="valError">*</span></label>
               <div class="input-group mb-3">
                                 <textarea class="form-control input-border ckeditor" rows="1" id="instructions"
                                           name="instructions"
-                                          placeholder="Instructions to make this recipe">{!! $recipe[0]['instructions'] !!}</textarea>
+                                          placeholder="Instructions to make this recipe">{!! $recipe['instructions'] !!}</textarea>
               </div>
 
               <label class="form-label">Nutrition <span class="valError">*</span></label>
               <div class="input-group mb-3">
                                 <textarea class="form-control input-border ckeditor" rows="1" id="nutrition"
                                           name="nutrition"
-                                          placeholder="Nutritions in this recipe">{!! $recipe[0]['nutrition'] !!}</textarea>
+                                          placeholder="Nutritions in this recipe">{!! $recipe['nutrition'] !!}</textarea>
               </div>
               <div class="row">
                 <div class="col-md-12">
                   <label class="form-label">Feature Image</label>
                   <input type="file" name="image" id="file-input" accept="image/*" onchange="return imagePreview()">
                   <div id="imagePreview" class="pt-3">
-                    <img src="{{$recipe[0]['feature_image']}}" width="150">
+                    <img src="{{$recipe['feature_image']}}" width="150">
                   </div>
                 </div>
               </div>
@@ -290,9 +290,6 @@
             number: true,
             min:0
           },
-          course: {
-            required: true,
-          },
           servings: {
             required: true,
           },
@@ -300,9 +297,6 @@
             required: true,
           },
           dish: {
-            required: true,
-          },
-          diet: {
             required: true,
           },
           meal: {
@@ -328,9 +322,6 @@
           cool_time: {
             required: "Cooling is required!"
           },
-          course: {
-            required: "Course Name is required!"
-          },
           servings: {
             required: "Servings are required!"
           },
@@ -339,9 +330,6 @@
           },
           dish: {
             required: "Dish are required!"
-          },
-          diet: {
-            required: "Diet are required!"
           },
           meal: {
             required: "Meal are required!"

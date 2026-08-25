@@ -16,7 +16,7 @@
                                     <div class="profile-box">
                                         <p><span class=""><img src="{{ asset('frontend/images/flag-icon.png') }}" alt="" class="img-fluid"></span> Title</p>
                                         <ul class="user-data">
-                                            <li>{{$recipe[0]['title']}}</li>
+                                            <li>{{$recipe['title']}}</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -26,7 +26,7 @@
                                     <div class="profile-box">
                                         <p><span class=""><img src="{{ asset('frontend/images/cuisine.png') }}" alt="" class="img-fluid"></span> Cuisine</p>
                                         <ul class="user-data">
-                                            <li>{{$cuisineData}}</li>
+                                            <li>{{implode(',',$cuisineArray)}}</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -34,7 +34,7 @@
                                     <div class="profile-box">
                                         <p><span class=""><img src="{{ asset('frontend/images/cuisine.png') }}" alt="" class="img-fluid"></span> Spice Level</p>
                                         <ul class="user-data">
-                                            <li>{{$recipe[0]['spice_level']}}</li>
+                                            <li>{{$recipe['spice_level']}}</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -42,7 +42,7 @@
                                     <div class="profile-box">
                                         <p><span class=""><img src="{{ asset('frontend/images/cuisine.png') }}" alt="" class="img-fluid"></span> Meal</p>
                                         <ul class="user-data">
-                                            <li>{{$mealData}}</li>
+                                            <li>{{implode(',',$mealArray)}}</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -53,7 +53,7 @@
                                     <div class="profile-box">
                                         <p><span class=""><img src="{{ asset('frontend/images/cooking-time.png') }}" alt="" class="img-fluid"></span> Diet</p>
                                         <ul class="user-data">
-                                            <li>{{$dietData}}</li>
+                                            <li>{{implode(',',$dietArray)}}</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -61,7 +61,7 @@
                                     <div class="profile-box">
                                         <p><span class=""><img src="{{ asset('frontend/images/cooking-time.png') }}" alt="" class="img-fluid"></span> Preparation Time</p>
                                         <ul class="user-data">
-                                            <li>{{$recipe[0]['prep_time']}} Minutes</li>
+                                            <li>{{$recipe['prep_time']}} Minutes</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -71,7 +71,7 @@
                                     <div class="profile-box">
                                         <p><span class=""><img src="{{ asset('frontend/images/cooking-time.png') }}" alt="" class="img-fluid"></span> Cook Time</p>
                                         <ul class="user-data">
-                                            <li>{{$recipe[0]['cook_time']}} Minutes</li>
+                                            <li>{{$recipe['cook_time']}} Minutes</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -79,7 +79,7 @@
                                     <div class="profile-box">
                                         <p><span class=""><img src="{{ asset('frontend/images/cooking-time.png') }}" alt="" class="img-fluid"></span> Cooling Time</p>
                                         <ul class="user-data">
-                                            <li>{{$recipe[0]['cool_time']}} Minutes</li>
+                                            <li>{{$recipe['cool_time']}} Minutes</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -89,15 +89,7 @@
                                     <div class="profile-box">
                                         <p><span class=""><img src="{{ asset('frontend/images/cooking-time.png') }}" alt="" class="img-fluid"></span> Total Time</p>
                                         <ul class="user-data">
-                                            <li>{{$recipe[0]['total_time']}} Minutes</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="profile-box">
-                                        <p><span class=""><img src="{{ asset('frontend/images/meal-course.png') }}" alt="" class="img-fluid"></span> Course</p>
-                                        <ul class="user-data">
-                                            <li>{{$recipe[0]['course']}}</li>
+                                            <li>{{$recipe['total_time']}} Minutes</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -107,7 +99,7 @@
                                     <div class="profile-box">
                                         <p><span class=""><img src="{{ asset('frontend/images/serving.png') }}" alt="" class="img-fluid"></span> Servings</p>
                                         <ul class="user-data">
-                                            <li>{{$recipe[0]['servings']}} Servings</li>
+                                            <li>{{$recipe['servings']}} Servings</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -115,7 +107,7 @@
                                     <div class="profile-box">
                                         <p><span class=""><img src="{{ asset('frontend/images/calories.png') }}" alt="" class="img-fluid"></span> Calories</p>
                                         <ul class="user-data">
-                                            <li>{{$recipe[0]['calories']}} Kcal</li>
+                                            <li>{{$recipe['calories']}} Kcal</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -125,7 +117,7 @@
                                     <div class="profile-box">
                                         <p><span class=""><img src="{{ asset('frontend/images/cooking-utensils.png') }}" alt="" class="img-fluid"></span> Equipments</p>
                                         <ul class="user-data">
-                                            <li class="recp-editor">@if($recipe[0]['equipment']){!! $recipe[0]['equipment'] !!}@else No Data Available @endif</li>
+                                            <li class="recp-editor">@if($recipe['equipment']){!! $recipe['equipment'] !!}@else No Data Available @endif</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -135,7 +127,7 @@
                                     <div class="profile-box">
                                         <p><span class=""><img src="{{ asset('frontend/images/ingredient.png') }}" alt="" class="img-fluid"></span> Ingredients</p>
                                         <ul class="user-data">
-                                            <li class="recp-editor">@if($recipe[0]['ingredients']){!! $recipe[0]['ingredients'] !!}@else No Data Available @endif</li>
+                                            <li class="recp-editor">@if($recipe['ingredients']){!! $recipe['ingredients'] !!}@else No Data Available @endif</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -145,7 +137,7 @@
                                     <div class="profile-box">
                                         <p><span class=""><img src="{{ asset('frontend/images/instructions.png') }}" alt="" class="img-fluid"></span> Instructions</p>
                                         <ul class="user-data">
-                                            <li class="recp-editor">@if($recipe[0]['instructions']){!! $recipe[0]['instructions'] !!}@else No Data Available @endif</li>
+                                            <li class="recp-editor">@if($recipe['instructions']){!! $recipe['instructions'] !!}@else No Data Available @endif</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -155,7 +147,7 @@
                                     <div class="profile-box">
                                         <p><span class=""><img src="{{ asset('frontend/images/nutrition.png') }}" alt="" class="img-fluid"></span> Nutrition</p>
                                         <ul class="user-data">
-                                            <li class="recp-editor">@if($recipe[0]['nutrition']){!! $recipe[0]['nutrition'] !!}@else No Data Available @endif</li>
+                                            <li class="recp-editor">@if($recipe['nutrition']){!! $recipe['nutrition'] !!}@else No Data Available @endif</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -164,10 +156,10 @@
                                 <div class="col-md-12">
                                     <div class="profile-box">
                                         <p>Featured Image</p>
-                                        @if( $recipe[0]['feature_image'] )
+                                        @if( $recipe['feature_image'] )
                                             <div id="animated-thumbnials">
-                                                <a href="{{ $recipe[0]['feature_image'] }}">
-                                                    <img class="img-responsive" style="height: 100px;" src="{{ $recipe[0]['feature_image'] }}" />
+                                                <a href="{{ $recipe['feature_image'] }}">
+                                                    <img class="img-responsive" style="height: 100px;" src="{{ $recipe['feature_image'] }}" />
                                                 </a>
                                             </div>
                                         @else
@@ -181,7 +173,7 @@
                             <div class="text-center mt-2 mb-4">
                                 <a href="{{route('user.editRecipe',['id'=>$encrypt_id])}}" class="btn btn-default big-btn black-btn min-wid-btn text-white">EDIT</a>
                                 <a href="{{ route('user.userRecipes') }}" class="btn btn-default big-btn black-btn min-wid-btn text-white">BACK</a>
-                                <a id="{{ $recipe[0]['id'] }}" class="btn btn-default big-btn black-btn min-wid-btn text-white delete-recipe" href="javascript:;">DELETE</a>
+                                <a id="{{ $recipe['id'] }}" class="btn btn-default big-btn black-btn min-wid-btn text-white delete-recipe" href="javascript:;">DELETE</a>
                             </div>
                         </div>
                     </div>

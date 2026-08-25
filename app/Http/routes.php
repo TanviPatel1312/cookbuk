@@ -1,4 +1,7 @@
-<?php  
+<?php
+
+// use Illuminate\Routing\Route;
+use Illuminate\Support\Facades\Route;
 
 use Illuminate\Support\Facades\Redis;
 
@@ -435,7 +438,8 @@ Route::group(['as' => 'user.'], function() {
     Route::get('user/view-portfolio/{id}', 'ProfileController@viewPortfolio')->name('viewPortfolio');
     Route::post('user/add-portfolio', 'ProfileController@addPortfolio')->name('addPortfolio');
     Route::post('user/add-hashtag', 'ProfileController@addHashtag')->name('addHashtag');
-
+    Route::delete('user/portfolio/delete/{id}','ProfileController@deletePortfolio')->name('delete.portfolio');
+    Route::post('user/hashtag/delete','ProfileController@deleteHashtag')->name('delete.hashtag');
     // Delete Account
     Route::get('/delete/account', 'UserController@delete_account')->name('delete.account');
     Route::post('/delete/account', 'UserController@delete_account_process')->name('delete.account.process');

@@ -11,17 +11,96 @@
         </div>
         <div class="row">
           <input type="hidden" name="sel_categories" id="sel_categories" value="{{ $sel_categories }}">
+          {{-- <div class="col-xl-2 col-lg-3 col-md-3">
+            <div class="left-sidebar">
+              <!-- <h4>Filter</h4> -->
+              <ul>
+                <li>
+                  <div class="form-group">
+                    <select class="form-control selectData" id="sel_category" name="sel_category" >
+                      <option selected disabled >Select Category</option>
+                      @if( count( $all_categories ) > 0 )
+                        @foreach( $all_categories as $key => $value )
+                          <option value="{{ $value['id'] }}"> {{ ucwords( $value['name'] ) }} </option>
+                        @endforeach
+                      @endif
+                    </select>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div> --}}
+
+          {{-- <input type="hidden" name="sel_cuisine" id="sel_cuisine" value="{{ $sel_cuisine }}"> --}}
           <div class="col-xl-2 col-lg-3 col-md-3">
             <div class="left-sidebar">
               <!-- <h4>Filter</h4> -->
               <ul>
                 <li>
                   <div class="form-group">
-                    <select class="form-control" id="sel_category" name="sel_category" >
-                      <option selected disabled >Select Category</option>
-                      @if( count( $all_categories ) > 0 )
-                        @foreach( $all_categories as $key => $value )
-                          <option value="{{ $value['id'] }}"> {{ ucwords( $value['name'] ) }} </option>
+                    <select class="form-control selectData" id="selCuisine" name="sel_cuisine" >
+                      <option selected value="0" >Select Cuisine</option>
+                      @if( count( $all_cuisine ) > 0 )
+                        @foreach( $all_cuisine as $key => $value )
+                          <option value="{{ $value['id'] }}"> {{ ucwords( $value['cuisine_name'] ) }} </option>
+                        @endforeach
+                      @endif
+                    </select>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="col-xl-2 col-lg-3 col-md-3">
+            <div class="left-sidebar">
+              <!-- <h4>Filter</h4> -->
+              <ul>
+                <li>
+                  <div class="form-group">
+                    <select class="form-control selectData" id="selDiet" name="sel_diet" >
+                      <option selected value="0" >Select Diet</option>
+                      @if( count( $all_diet ) > 0 )
+                        @foreach( $all_diet as $key => $value )
+                          <option value="{{ $value['id'] }}"> {{ ucwords( $value['diet_name'] ) }} </option>
+                        @endforeach
+                      @endif
+                    </select>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-xl-2 col-lg-3 col-md-3">
+            <div class="left-sidebar">
+              <!-- <h4>Filter</h4> -->
+              <ul>
+                <li>
+                  <div class="form-group">
+                    <select class="form-control selectData" id="selDish" name="sel_dish" >
+                      <option selected value="0" >Select Dish</option>
+                      @if( count( $all_dish ) > 0 )
+                        @foreach( $all_dish as $key => $value )
+                          <option value="{{ $value['id'] }}"> {{ ucwords( $value['dish_name'] ) }} </option>
+                        @endforeach
+                      @endif
+                    </select>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-xl-2 col-lg-3 col-md-3">
+            <div class="left-sidebar">
+              <!-- <h4>Filter</h4> -->
+              <ul>
+                <li>
+                  <div class="form-group">
+                    <select class="form-control selectData" id="selMeal" name="sel_meal" >
+                      <option selected value="0" >Select Meal</option>
+                      @if( count( $all_meal ) > 0 )
+                        @foreach( $all_meal as $key => $value )
+                          <option value="{{ $value['id'] }}"> {{ ucwords( $value['meal_name'] ) }} </option>
                         @endforeach
                       @endif
                     </select>
@@ -37,22 +116,21 @@
             <div id="event-section">
               @if( count( $events ) > 0 )
                 @foreach( $events as $key => $value )
-                  <h2 class="section-title feature-title">{{ $value['name'] }}</h2>
-                  <div class="row">
-                    @foreach( $value['data'] as $k => $v )
+                  {{-- <h2 class="section-title feature-title">{{ $value['name'] }}</h2> --}}
+                  <div class="row mt-3">
+                    {{-- @foreach( $value['data'] as $k => $v ) --}}
                       <div class="col-lg-4 col-md-6 col-sm-6 mb-4">
                         <div class="single-streamer">
                           <div class="thumb-img recp-thumb">
-                            <h4 class="thumb-name text-white pr-0"> {{ $v['name'] }}</h4>
-                            <a href="{{ route('user.recipeDetail',['id'=>$v['encryptRecipeId']])}}">
-                              <img src="{{ $v['feature_image'] }}" alt="" class="img-fluid streamer-img">
+                            <h4 class="thumb-name text-white pr-0"> {{ $value['name'] }}</h4>
+                            <a href="{{ route('user.recipeDetail',['id'=>$value['encryptRecipeId']])}}">
+                              <img src="{{ $value['feature_image'] }}" alt="" class="img-fluid streamer-img">
                             </a>
                           </div>
-                          <h4 class="mt-2"><a href="{{ route('user.recipeDetail',['id'=>$v['encryptRecipeId']])}}" style="color: black">{{ $v['title'] }}</a></h4>
+                          <h4 class="mt-2"><a href="{{ route('user.recipeDetail',['id'=>$value['encryptRecipeId']])}}" style="color: black">{{ $value['title'] }}</a></h4>
                         </div>
                       </div>
-                    @endforeach
-                  </div>
+                 </div>
                 @endforeach
               @else
                 <div class="alert alert-danger mt-20"><strong>No Featured Events Exists, Please check back later!</strong></div>
@@ -74,20 +152,29 @@
       var logged_in = "{{ Auth::check() }}";
 
       // Filter by category
-      $(document).on( 'change', '#sel_category', function(e) {
+      $(document).on( 'change', '.selectData', function(e) {
         e.preventDefault();
-
         if( !logged_in ) {
           toastr.error("You must be logged in to access this feature!");
         }
-
-        var category_id = $(this).val();
+        var cuisine_id = $('#selCuisine').val();
+        // var category_id = $('#sel_category').val();
+        var dish_id = $('#selDish').val();
+        var diet_id = $('#selDiet').val();
+        var meal_id = $('#selMeal').val();
         var username = $("#search-by-name").val();
 
         $.ajax({
           type: "POST",
           url: "{{ route('user.filterRecipeByCategory') }}",
-          data: { category_id:category_id, username:username },
+          data: { 
+            // category_id:category_id,
+            username:username,
+            diet_id: diet_id,
+            dish_id:dish_id,
+            cuisine_id:cuisine_id,
+            meal_id:meal_id
+          },
           dataType: "JSON",
           success: function( resp )
           {
@@ -95,17 +182,15 @@
 
             if( resp.error == false )
             {
-              var obj = resp.data;
-              console.log( obj );
+              var obj = resp;
 
               var html_data = '';
 
               $.each( obj, function( key ) {
+                // html_data += '<h2 class="section-title feature-title">'+ obj[key].name +'</h2>';
+                var events = obj[key];
 
-                html_data += '<h2 class="section-title feature-title">'+ obj[key].name +'</h2>';
-                var events = obj[key].data;
-
-                html_data += '<div class="row">';
+                html_data += '<div class="row mt-3">';
 
                 for( var i = 0; i < events.length; i++ ) {
                   html_data +='<div class="col-lg-4 col-md-6 col-sm-6 mb-4">';
@@ -147,11 +232,18 @@
         }
 
         var category_id = $("#sel_category").val() == null ? $("#sel_categories").val() : $("#sel_category").val();
-        var username = $(this).val();
+        var cuisine_id = $('#selCuisine').val();
+        var dish_id = $('#selDish').val();
+        var diet_id = $('#selDiet').val();
+        var meal_id = $('#selMeal').val();
+        var username = $('#search-by-name').val();
         $.ajax({
           type: "POST",
           url: "{{ route('user.filterRecipeByUsername') }}",
-          data: { category_id:category_id, username:username },
+          data: { category_id:category_id, username:username,  diet_id: diet_id,
+            dish_id:dish_id,
+            cuisine_id:cuisine_id,
+            meal_id:meal_id },
           dataType: "JSON",
           success: function( resp )
           {
@@ -159,17 +251,16 @@
 
             if( resp.error == false )
             {
-              var obj = resp.data;
+              var obj = resp;
 
               var html_data = '';
 
               $.each( obj, function( key ) {
 
-                console.log(  );
-                html_data += '<h2 class="section-title feature-title">'+ obj[key].name +'</h2>';
+                // console.log(  );
+                // html_data += '<h2 class="section-title feature-title">'+ obj[key].name +'</h2>';
                 var events = obj[key].data;
-
-                html_data += '<div class="row">';
+                html_data += '<div class="row mt-3">';
 
                 for( var i = 0; i < events.length; i++ ) {
                   html_data +='<div class="col-lg-4 col-md-6 col-sm-6 mb-4">';

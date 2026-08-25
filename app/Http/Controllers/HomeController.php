@@ -953,7 +953,6 @@ class HomeController extends Controller {
         try {
 
             $recipe = UserRecipe::where('id',$rid)->get()->toArray();
-
             return view('frontend.recipe_detail')
                 ->with('recipe', $recipe)->with('encrypt_id',$recipe_id);
 

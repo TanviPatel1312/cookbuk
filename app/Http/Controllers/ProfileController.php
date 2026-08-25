@@ -35,6 +35,9 @@ use App\Traits\CategoriesTrait;
 use File;
 use Intervention\Image\ImageManagerStatic as Image;
 use App\UserPortfolio;
+use App\RecipeByDiet;
+use App\RecipeByMeal;
+use App\RecipeByCuisine;
 
 class ProfileController extends Controller {
     protected $UserAPI;
@@ -330,7 +333,6 @@ class ProfileController extends Controller {
         $user = Auth::user();
 
         $area_of_expertise = $user->area_of_expertise != "" ? explode( ",", $user->area_of_expertise ) : array();
-
         $user_portfolio = UserPortfolio::where( "user_id", $user->id )->get()->toArray();
         $user_video = UserVideo::where( "user_id", $user->id )->orderby('created_at','DECS')->limit(9)->get()->toArray();
         $user_recipes = UserRecipe::where( "user_id", $user->id )->orderby('created_at','DECS')->limit(9)->get()->toArray();
@@ -533,6 +535,7 @@ class ProfileController extends Controller {
     public function addRecipe(Request $request)
     {
         DB::beginTransaction();
+             
         // serialize
         $model = new UserRecipe();
         $model->user_id = $request->id;
@@ -551,17 +554,47 @@ class ProfileController extends Controller {
         $model->nutrition = $request->nutrition_data;
         $model->spice_level = $request->select_spice_level;
         $model->dish = $request->dish;
-        $model->meal = implode(',',$request->meal);
-        $model->diet = implode(',',$request->diet);
-        $model->cuisine = implode(',',$request->cuisine);
+
        $image = $request->file('image');
         // Upload Feature Image
         if( $request->hasFile('image') ) {
             $recipe_path = Helper::normal_upload_picture( $image, $this->recipe_base_path );
             $model->feature_image = $recipe_path;
         }
-
         if( $model->save() ) {
+            $mealData = $request->meal;
+            $cuisineData = $request->cuisine;
+            $dietData = $request->diet;
+            $dietArray = [];
+            $mealArray = [];
+            $cuisineArray = [];
+            foreach($dietData as $diet)
+            {
+                $data = [
+                    'user_recipe_id' =>$model->id,
+                    'diet_id' => $diet
+                ];
+                $dietArray[]=$data;
+            }
+            RecipeByDiet::insert($dietArray);
+            foreach($mealData as $meal)
+            {
+                $data = [
+                    'user_recipe_id' =>$model->id,
+                    'meal_id' => $meal
+                ];
+                $mealArray[]=$data;
+            }
+            RecipeByMeal::insert($mealArray);
+            foreach($cuisineData as $cuisine)
+            {
+                $data = [
+                    'user_recipe_id' =>$model->id,
+                    'cuisine_id' => $cuisine
+                ];
+                $cuisineArray[]=$data;
+            }
+            RecipeByCuisine::insert($cuisineArray);
             DB::commit();
 
             return response()->json([
@@ -578,28 +611,28 @@ class ProfileController extends Controller {
     public function editRecipe($id)
     {
         $rid=Crypt::decrypt($id);
-        $recipe = UserRecipe::where('id',$rid)->get()->toArray();
+        $recipe = UserRecipe::with(['diets','meals','cuisines'])->where('id',$rid)->first()->toArray();
         $occupations = Occupation::where([
             [ "id", "!=", 0 ],
             [ "status", 1 ],
         ])->get();
-        $mealArray = explode(',',$recipe[0]['meal']);
-        foreach($mealArray as $m)
+        $dietArray = [];
+        foreach($recipe['diets'] as $dietData)
         {
-           $data = Meal::where('id',$m)->first();
-           $mealData[] = $data['meal_name'];
+            $data = $dietData['diet_name'];
+            $dietArray[]= $data;
         }
-        $dietArray = explode(',',$recipe[0]['diet']);
-        foreach($dietArray as $d)
+        $mealArray = [];
+        foreach($recipe['meals'] as $mealData)
         {
-           $data = Diet::where('id',$d)->first();
-           $dietData[] = $data['diet_name'];
-        }
-        $cuisineArray = explode(',',$recipe[0]['cuisine']);
-        foreach($cuisineArray as $c)
+            $data = $mealData['meal_name'];
+            $mealArray[]= $data;
+        } 
+        $cuisineArray = [];
+        foreach($recipe['cuisines'] as $cuisineData)
         {
-           $data = Cuisine::where('id',$c)->first();
-           $cuisineData[] = $data['cuisine_name'];
+            $data = $cuisineData['cuisine_name'];
+            $cuisineArray[]= $data;
         }
         $dish = Dish::get();
         $diet = Diet::all()->toArray();
@@ -608,36 +641,37 @@ class ProfileController extends Controller {
         return view('frontend.user.account.edit_recipe')
             ->with('recipe', $recipe)
             ->with('occupations' , $occupations)
-            ->with(['dish'=>$dish,'diet'=>$diet,'dietData'=>$dietData,'mealData'=>$mealData,'meal'=>$meal,'cuisine'=>$cuisine,'cuisineData'=>$cuisineData]);
+            ->with(['dish'=>$dish,'diet'=>$diet,'dietArray'=>$dietArray,'mealArray'=>$mealArray,'meal'=>$meal,'cuisine'=>$cuisine,'cuisineArray'=>$cuisineArray]);
 
     }
     public function viewRecipe($id)
     {
         $rid=Crypt::decrypt($id);
-        $recipe = UserRecipe::where('id',$rid)->get()->toArray();
-        $mealArray = explode(',',$recipe[0]['meal']);
-        foreach($mealArray as $m)
+        $recipe = UserRecipe::with(['diets','meals','cuisines'])->where('id',$rid)->first()->toArray();
+        $dietArray = [];
+        foreach($recipe['diets'] as $dietData)
         {
-           $data = Meal::where('id',$m)->first();
-           $mealData[] = $data['meal_name'];
+            $data = $dietData['diet_name'];
+            $dietArray[]= $data;
         }
-        $dietArray = explode(',',$recipe[0]['diet']);
-        foreach($dietArray as $d)
+
+        $mealArray = [];
+        foreach($recipe['meals'] as $mealData)
         {
-           $data = Diet::where('id',$d)->first();
-           $dietData[] = $data['diet_name'];
-        }
-        $cuisineArray = explode(',',$recipe[0]['cuisine']);
-        foreach($cuisineArray as $c)
+            $data = $mealData['meal_name'];
+            $mealArray[]= $data;
+        } 
+        
+        $cuisineArray = [];
+        foreach($recipe['cuisines'] as $cuisineData)
         {
-           $data = Cuisine::where('id',$c)->first();
-           $cuisineData[] = $data['cuisine_name'];
+            $data = $cuisineData['cuisine_name'];
+            $cuisineArray[]= $data;
         }
-        $cuisineData= implode(",",$cuisineData);
-        $mealData= implode(",",$mealData);
-        $dietData= implode(",",$dietData);
+        
         return view('frontend.user.account.view_recipe')
-            ->with('recipe', $recipe)->with('encrypt_id',$id)->with(['dietData'=>$dietData,'mealData'=>$mealData,'cuisineData'=>$cuisineData]);
+            ->with('recipe', $recipe)->with('encrypt_id',$id)
+            ->with(['dietArray'=>$dietArray,'mealArray'=>$mealArray,'cuisineArray'=>$cuisineArray]);
     }
 
     public function viewPortfolio($id)
@@ -650,16 +684,13 @@ class ProfileController extends Controller {
     }
     public function updateRecipe(Request $request){
         DB::beginTransaction();
-
-        $model = UserRecipe::find( $request->edit_id );
-
+        $model = UserRecipe::with(['diets','meals','cuisines'])->find($request->edit_id);
         $model->title = $request->title;
         $model->category_id = $request->select_category;
         $model->prep_time = $request->prep_time;
         $model->cook_time = $request->cook_time;
         $model->cool_time = $request->cool_time;
         $model->total_time = intval($request->prep_time+$request->cook_time+$request->cool_time);
-        $model->course = $request->course;
         $model->servings = $request->servings;
         $model->calories = $request->calories;
         $model->equipment = $request->equipment_data;
@@ -668,13 +699,10 @@ class ProfileController extends Controller {
         $model->nutrition = $request->nutrition_data;
         $model->spice_level = $request->select_spice_level;
         $model->dish = $request->dish;
-        $model->meal = implode(',',$request->meal);
-        $model->diet = implode(',',$request->diet);
-        $model->cuisine = implode(',',$request->cuisine);
+   
         $image = $request->file('image');
         // Upload Feature Image
         if( $request->hasFile('image') ) {
-
             // delete old image if exists
             if( !empty( $model->feature_image ) ) {
                 Helper::delete_picture( $model->feature_image, $this->recipe_base_path );
@@ -683,7 +711,50 @@ class ProfileController extends Controller {
             $model->feature_image = $recipe_path;
         }
 
-        if( $model->save() ) {
+        if($model->save()) {
+            if(!empty($request->diet))
+            {
+                RecipeByDiet::where('user_recipe_id',$request->edit_id)->delete();
+                $dietArray = [];
+                foreach($request->diet as $diet)
+                {
+                    $data = [
+                        'user_recipe_id' =>$request->edit_id,
+                        'diet_id' => $diet
+                    ];
+                    $dietArray[]=$data;
+                }
+                RecipeByDiet::insert($dietArray);
+            }
+            if(!empty($request->meal))
+            {
+                RecipeByMeal::where('user_recipe_id',$request->edit_id)->delete();
+                $mealArray = [];
+                foreach($request->meal as $meal)
+                {
+                    $data = [
+                        'user_recipe_id' =>$request->edit_id,
+                        'meal_id' => $meal
+                    ];
+                    $mealArray[]=$data;
+                }
+                RecipeByMeal::insert($mealArray);
+            }
+            if(!empty($request->cuisine))
+            {
+                RecipeByCuisine::where('user_recipe_id',$request->edit_id)->delete();
+                $cuisineArray = [];
+                foreach($request->cuisine as $cuisine)
+                {
+                    $data = [
+                        'user_recipe_id' =>$request->edit_id,
+                        'cuisine_id' => $cuisine
+                    ];
+                    $cuisineArray[]=$data;
+                }
+                RecipeByCuisine::insert($cuisineArray);
+            }
+
             DB::commit();
 
             return response()->json([
@@ -735,7 +806,67 @@ class ProfileController extends Controller {
             ]);
         }
     }
+    public function deletePortfolio($id)
+    {
+        $image = UserPortfolio::find( $id );
 
+        // Set profile path
+        $base_path = $this->pfolio_base_path;
+
+        if( !empty( $image ) ) {
+
+            // Check and delete old pictutre if exists
+            if( $image->feature_image != '' ) {
+                Helper::delete_picture( $image->feature_image, $base_path ); // Delete the old pic
+            }
+
+            if( $image->delete() ) {
+
+                return Response()->json([
+                    'error' => false,
+                    'message' => 'Image deleted successfully.'
+                ]);
+            } else {
+                return Response()->json([
+                    'error' => true,
+                    'message' => 'Something went wrong!!'
+                ]);
+            }
+
+        } else {
+            return Response()->json([
+                'error' => true,
+                'message' => 'Image not found!'
+            ]);
+        }
+    }
+    public function deleteHashtag(Request $request)
+    {
+        $user = User::find( Auth::id() );
+        $data = $user->area_of_expertise;
+        $data = explode(',', $data);
+        // $checkValue = in_array($request->hashtag,$data);
+        if (($key = array_search($request->hashtag, $data)) !== false) {
+            unset($data[$key]);
+        }
+        $data = implode(',',$data);
+        $user->area_of_expertise = $data;
+        $user->save();
+        if($user->save() ) {
+            DB::commit();
+
+            return response()->json([
+                'error' => false,
+                'message' => 'HashTag deleted'
+            ]);
+        } else {
+            return response()->json([
+                'error' => true,
+                'message' => "Something went wrong, Please try again!"
+            ]);
+        }
+
+    }
     // Add videos in user profile
     public function addVideo(Request $request)
     {   

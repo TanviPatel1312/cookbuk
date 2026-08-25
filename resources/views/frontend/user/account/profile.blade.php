@@ -168,6 +168,7 @@
                         @foreach( $area_of_expertise as $key => $value )
                           <li>
                             <a>{{ ucwords( $value ) }}</a>
+                            <a class="dropdown-item delete-hashtag ml-1" href="javascript:;" id="{{ $value}}"><i class="fa fa-trash"></i></a>
                           </li>
                         @endforeach
                       @else
@@ -356,7 +357,44 @@
                   }
                 });
       });
-      $("#hashtag-form").validate({
+   
+    $(document).on( 'click', '.delete-hashtag', function(e) {
+        e.preventDefault();
+        var id = $(this).attr("id");
+        swal({
+          title: "Sure want to delete profile?",
+          text: "You will not be able to recover this once deleted!",
+          icon: "warning",
+          buttons: true,
+          dangerMode: true,
+        })
+                .then((willDelete) => {
+                  if (willDelete) {
+                    $.ajax({
+                      url: '{{ route('user.delete.hashtag') }}',
+                    type: "POST",
+                    data: {
+                      hashtag: id,
+                        _token: '{{ csrf_token() }}'
+                    },
+                    dataType: 'json',
+                      success: function( resp )
+                      {
+                        if(resp.error == false){
+                        toastr.success(resp.message).css("width","100%");
+                        window.location.reload();
+                      }  else {
+                        toastr.error(resp.message).css("width","100%");
+                      }
+                      }
+                    });
+                  }
+                  else {
+                    swal("Cancelled", "Your profile is safe :)", "error");
+                  }
+                });
+      });
+         $("#hashtag-form").validate({
         errorClass: "valError",
         rules: {
           area_of_expertise: {

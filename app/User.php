@@ -157,7 +157,6 @@ class User extends Authenticatable
     {
       return $this->hasOne('App\Ethnicities','id', 'city');
     }
-
      /**
      * Boot function for using with User Events
      *

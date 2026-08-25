@@ -577,6 +577,7 @@ return array(
 	'view_video'	=>	'View Video',
 	'edit_video'	=>	'Edit Video',
 	'delete_video'	=>	'Delete Video',
+	'delete_image'	=> 'Delete',
 	'select_channel' => 'Select Channel',
 	'publish' => 'Publish',
 	'view_images_video_note' => 'Note : Check the view video for video images',

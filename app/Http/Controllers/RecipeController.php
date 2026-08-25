@@ -51,11 +51,16 @@ use App\Occupation;
 use App\State;
 use App\City;
 use App\Country;
+use App\Cuisine;
+use App\Diet;
+use App\Dish;
+use App\Meal;
 use App\WaitList;
 use Carbon\Carbon;
 use DateTime;
 use App\Traits\CategoriesTrait;
 use App\SessionWishlist;
+use PhpParser\Node\Stmt\Foreach_;
 
 class RecipeController extends Controller {
     protected $UserAPI;
@@ -115,25 +120,32 @@ class RecipeController extends Controller {
 
         $condition = array
         ('lv.status' => 1);
-        $events = $this->getEventsByCondition('',$condition, '', '' );
+        $events = $this->getEventsByCondition1('',$condition, '', '' );
 
         $sel_categories = '';
 
-        if( count( $events ) > 0 ) {
-            $get_sel_categories = array_column( $events, 'sel_categories' );
-            $sel_categories = $get_sel_categories[0];
-        }
+        // if( count( $events ) > 0 ) {
+        //     $get_sel_categories = array_column( $events, 'sel_categories' );
+        //     $sel_categories = $get_sel_categories[0];
+        // }
 
         //$recipes= UserRecipe::where ('user_id','!=', Auth::id())->get()->toArray();
         // Get all categories for filter
         $all_categories = Occupation::select( 'id', 'name' )->where( 'status', 1 )->get()->toArray();
-
+        $all_cuisine = Cuisine::select('id','cuisine_name')->get()->toarray();
+        $all_diet = Diet::select('id','diet_name')->get()->toarray();
+        $all_dish = Dish::select('id','dish_name')->get()->toarray();
+        $all_meal = Meal::select('id','meal_name')->get()->toarray();
         //dd($events);
 
         return view('frontend.recipe.recipes')
             ->with( 'events', $events )
             ->with( 'all_categories', $all_categories )
-            ->with( 'sel_categories', $sel_categories );
+            ->with( 'sel_categories', $sel_categories )
+            ->with( 'all_cuisine', $all_cuisine )
+            ->with( 'all_diet', $all_diet )
+            ->with( 'all_dish', $all_dish )
+            ->with( 'all_meal', $all_meal );
     }
 
     // Go to featured event details page
@@ -255,18 +267,27 @@ class RecipeController extends Controller {
 
     // Filter recipes by category
     public function filterRecipeByCategory( Request $request )
-    {;
-        $category_id = $request['category_id'];
+    {
+        // $category_id = $request['category_id'];
         $username = $request['username'];
+        $diet_id = $request['diet_id'];
+        $dish_id = $request['dish_id'];
+        $cuisine_id = $request['cuisine_id'];
+        $meal_id = $request['meal_id'];
 
         $data = array();
 
         $condition = array
         (
-            'o.id' => $category_id
+            // 'category_id' => $category_id,
+            'cuisine_id' => $cuisine_id,
+            'diet_id' => $diet_id,
+            'dish_id' => $dish_id,
+            'meal_id'  => $meal_id,
+            'username'  => $username
         );
 
-        $events = $this->getEventsByCondition('', $condition, $username );
+        $events = $this->getEventsByCondition1('', $condition, $username );
         // echo "<pre>";print_r( $events );die;
         if( count( $events ) > 0 ) {
             return response()->json([
@@ -289,12 +310,15 @@ class RecipeController extends Controller {
     {
         $username = $request['username'];
         $category_ids = $request['category_id'];
-
+        $meal_id = $request['meal_id'];
+        $cuisine_id = $request['cuisine_id'];
+        $diet_id = $request['diet_id'];
+        $dish_id = $request['dish_id'];
         $data = array();
 
         $condition = array('lv.status' => 1);
 
-        $events = $this->getEventsByCondition('', $condition, $username, $category_ids );
+        $events = $this->getEventsByCondition1('', $condition, $username, $category_ids,$meal_id,$cuisine_id,$diet_id,$dish_id);
         // echo "<pre>";print_r( $events );die;
 
         if( count( $events ) > 0 ) {
@@ -468,7 +492,115 @@ class RecipeController extends Controller {
         //dd($data);
         return $data;
     }
+    private function getEventsByCondition1($user_timezone, $condition, $username, $category_ids='' ,$meal_id ='',$cuisine_id='',$diet_id='',$dish_id='')
+    {
+        $data = array();
+        $video_picture = asset('/images/live_stream.jpg');
+        $events = UserRecipe::join('recipe_by_meal', 'recipe_by_meal.user_recipe_id', '=', 'user_recipes.id','left')
+        ->join('recipe_by_diet','recipe_by_diet.user_recipe_id', '=', 'user_recipes.id', 'left')
+        ->join('recipe_by_cuisine','recipe_by_cuisine.user_recipe_id', '=', 'user_recipes.id', 'left')
+        ->join('users', 'users.id', '=', 'user_recipes.user_id', 'left')
+        ->join('dish', 'dish.id', '=', 'user_recipes.dish')
+        ->select('recipe_by_meal.*','recipe_by_diet.*','recipe_by_cuisine.*','user_recipes.dish', 'user_recipes.id as recipe_id', 'user_recipes.feature_image', 'user_recipes.title','user_recipes.prep_time', 'user_recipes.cook_time', 'user_recipes.cool_time','user_recipes.total_time','user_recipes.course','user_recipes.servings','user_recipes.calories','user_recipes.equipment','user_recipes.ingredients','user_recipes.instructions','user_recipes.nutrition', 'users.id as host_id', 'users.unique_id as user_unique_id', 'users.name', 'users.email', 'users.picture','users.timezone as userTimezone', 'users.is_admin_verified');
 
+        if(!empty($condition['meal_id'])) {
+        $events = $events->where('meal_id', !empty($condition['meal_id'])? $condition['meal_id'] : '');
+        }
+        if(!empty($condition['diet_id'])) {
+        $events = $events->where('diet_id', !empty($condition['diet_id'])? $condition['diet_id'] : '');
+        }
+        if(!empty($condition['cuisine_id'])) {
+        $events = $events->where('cuisine_id', !empty($condition['cuisine_id']) ? $condition['cuisine_id'] : '');
+        }
+        if(!empty($condition['dish_id'])) {
+        $events = $events->where('dish', !empty($condition['dish_id']) ? $condition['dish_id'] : '');
+        }
+
+        $events = $events->where('user_id', '!=', Auth::id())
+        ->whereRaw("users.name like '%".$username."%' ")->groupBy('user_recipes.id')
+        ->get();
+
+        // if( $category_ids != '' ) {
+        //     $cat_ids = explode( ",", $category_ids );
+
+        //     $events = DB::table( 'user_recipes as lv' )
+        //         ->join('users as u', 'u.id', '=', 'lv.user_id')
+        //         ->join('occupations as o', 'o.id', '=', 'lv.category_id')
+        //         ->select( 'lv.id as recipe_id', 'lv.feature_image', 'lv.title', 'lv.category_id as recipe_category','lv.prep_time', 'lv.cook_time', 'lv.cool_time','lv.total_time','lv.course','lv.servings','lv.calories','lv.equipment','lv.ingredients','lv.instructions','lv.nutrition', 'u.id as host_id', 'u.unique_id as user_unique_id', 'u.name', 'u.email', 'u.picture','u.timezone as userTimezone', 'u.is_admin_verified', 'o.id as category_id', 'o.name as category_name' )
+        //         // ->where( $condition )
+        //         ->where([
+        //             [ 'u.id', '!=', Auth::id() ]
+        //         ])
+        //         ->whereRaw("u.name like '%".$username."%' ")
+        //         ->whereIn( "o.id", $cat_ids )
+        //         ->orderBy( 'category_name', 'ASC' )
+        //         ->orderBy( 'u.id', 'ASC' )
+        //         ->get();
+        // } else {
+        //     $events = DB::table( 'user_recipes as lv' )
+        //         ->join('users as u', 'u.id', '=', 'lv.user_id')
+        //         ->join('occupations as o', 'o.id', '=', 'lv.category_id')
+        //         ->select( 'lv.id as recipe_id', 'lv.feature_image', 'lv.title', 'lv.category_id as recipe_category','lv.prep_time', 'lv.cook_time', 'lv.cool_time','lv.total_time','lv.course','lv.servings','lv.calories','lv.equipment','lv.ingredients','lv.instructions','lv.nutrition', 'u.id as host_id', 'u.unique_id as user_unique_id', 'u.name', 'u.email', 'u.picture','u.timezone as userTimezone', 'u.is_admin_verified', 'o.id as category_id', 'o.name as category_name' )
+        //         // ->where( $condition )
+        //         ->where([
+        //             [ 'u.id', '!=', Auth::id() ]
+        //         ])
+        //         ->whereRaw("u.name like '%".$username."%' ")
+        //         ->orderBy( 'category_name', 'ASC' )
+        //         ->orderBy( 'u.id', 'ASC' )
+        //         ->get();
+        // }
+
+        // $sel_categories = '';
+
+        if( count( $events ) > 0 ) {
+
+            $events = json_decode( json_encode( $events ), true );
+
+            // $tmp = array_column( $events, 'category_id' );
+            // $sel_categories = implode( ',', $tmp );
+
+            foreach( $events as $key => $value ) {
+                if( $value['feature_image'] ) {
+                    $video_picture = $value['feature_image'];
+                }else{
+                    $video_picture = asset('/images/live_stream.jpg');
+                }
+                $events[$key]['title'] = ucwords( $value['title'] );
+                $events[$key]['details_url'] = url( 'recipe-detail' ).'/'.Crypt::encrypt($value['recipe_id']);
+                $events[$key]['feature_image'] = $video_picture;
+                // $events[$key]['recipe_category'] = $value['recipe_category'];
+                $events[$key]['prep_time'] = $value['prep_time'];
+                $events[$key]['cook_time'] = $value['cook_time'];
+                $events[$key]['cool_time'] = $value['cool_time'];
+                $events[$key]['total_time'] = $value['total_time'];
+                $events[$key]['course'] = $value['course'];
+                $events[$key]['servings'] = $value['servings'];
+                $events[$key]['calories'] = $value['calories'];
+                $events[$key]['equipment'] = $value['equipment'];
+                $events[$key]['ingredients'] = $value['ingredients'];
+                $events[$key]['instructions'] = $value['instructions'];
+                $events[$key]['nutrition'] = $value['nutrition'];
+                $events[$key]['host_id'] = $value['host_id'];
+                $events[$key]['name'] = $value['name'];
+                $events[$key]['picture'] = $value['picture'];
+                // $events[$key]['category_id'] = $value['category_id'];
+                // $events[$key]['category_name'] = $value['category_name'];
+                $events[$key]['encryptRecipeId'] = Crypt::encrypt($value['recipe_id']);
+            }
+            // Get all categories
+            // $categories = array_unique( array_column( $events, 'category_id' ) );
+            // foreach ($categories as $key => $val) {
+            //     // Get category name
+            //     $category_name = Occupation::find( $val );
+            //     $data[$val]['name'] = strtoupper( $category_name->name );
+            //     // $data[$val]['sel_categories'] = $sel_categories;
+            //     $data[$val]['data'] = $this->search( $events, 'category_id', $val );
+            // }
+        }
+        // dd($events);
+        return $events;
+    }
     private function search( $array, $key, $value )
     {
         $results = array();

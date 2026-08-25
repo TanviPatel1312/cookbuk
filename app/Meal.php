@@ -11,4 +11,9 @@ class Meal extends Model
     protected $fillable = [
         'meal_name'
     ];
+
+    public function recipes()
+    {
+        return $this->belongsToMany(Recipe::class, 'recipe_by_meal', 'meal_id', 'user_recipe_id');
+    }
 }

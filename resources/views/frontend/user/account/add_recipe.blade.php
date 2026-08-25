@@ -49,7 +49,7 @@
                   </div>
                 </div>
                 <div class="col-md-6">
-                  <label class="form-label">Diet <span class="valError">*</span></label>
+                  <label class="form-label">Diet</label>
                   <div class="input-group mb-3">
                     <select name="diet[]" id="diet" class="form-control custom-select input-border" autocomplete="off" multiple>
                       <option selected disabled>Select Diet</option>
@@ -110,13 +110,13 @@
                   </div>
                 </div>
                 
-                <div class="col-md-6">
+                {{-- <div class="col-md-6">
                   <label class="form-label">Course<span class="valError">*</span></label>
                   <div class="input-group mb-3">
                     <input type="text" name="course" id="course" class="form-control input-border "
                            placeholder="Course Name">
                   </div>
-                </div>
+                </div> --}}
 
                 <div class="col-md-6">
                   <label class="form-label">Servings <span class="valError">*</span></label>
@@ -269,9 +269,6 @@
             number: true,
             min:0
           },
-          course: {
-            required: true,
-          },
           servings: {
             required: true,
           },
@@ -284,15 +281,12 @@
           dish: {
             required: true,
           },
-          diet: {
-            required: true,
-          },
-          meal: {
-            required: true,
-          },
-          cuisine: {
-            required: true,
-          }
+          // meal: {
+          //   required: true,
+          // },
+          // cuisine: {
+          //   required: true,
+          // }
         },
         messages: {
           title: {
@@ -310,9 +304,6 @@
           cool_time: {
             required: "Cooling is required!"
           },
-          course: {
-            required: "Course Name is required!"
-          },
           servings: {
             required: "Servings are required!"
           },
@@ -325,15 +316,12 @@
           dish: {
             required: "Dish are required!"
           },
-          diet: {
-            required: "Diet are required!"
-          },
-          meal: {
-            required: "Meal are required!"
-          },
-          cuisine: {
-            required: "Cuisine are required!"
-          }
+          // meal: {
+          //   required: "Meal are required!"
+          // },
+          // cuisine: {
+          //   required: "Cuisine are required!"
+          // }
         }
       });
 

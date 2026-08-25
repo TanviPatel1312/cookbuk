@@ -65,7 +65,7 @@ public/hot
 public_html/storage
 public_html/hot
 
-storage/
+storage/*
 storage/*.key
 .env
 Homestead.yaml
